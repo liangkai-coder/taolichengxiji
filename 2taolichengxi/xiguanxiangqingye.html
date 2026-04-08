@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4_习惯详情</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#FFD13B',accent:'#00C48C',bg:'#F5F7FA',textMain:'#333333',textSub:'#888888'}}}}</script>
+    <style>body{background:#e2e8f0;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;font-family:sans-serif} #app-container{width:375px;height:812px;background:#F5F7FA;position:relative;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);border-radius:40px;border:8px solid #1a202c} .page{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;background:#F5F7FA} ::-webkit-scrollbar{display:none}</style>
+</head>
+<body>
+<div id="app-container">
+    <div class="page pb-10">
+        <div class="pt-12 pb-4 px-5 flex justify-between items-center bg-white sticky top-0 z-20 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+            <button class="p-2 bg-bg rounded-full text-textMain"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+            <h2 class="font-bold text-lg text-textMain tracking-wide">习惯详情</h2>
+            <div class="w-9 flex justify-center text-textMain"><i data-lucide="more-horizontal" class="w-5 h-5"></i></div>
+        </div>
+        <div class="p-5 flex flex-col gap-4">
+            <div class="bg-white rounded-3xl p-5 shadow-sm flex items-center justify-between">
+                <div class="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-gray-100">🌸</div>
+                <div class="flex flex-col justify-center items-end"><div class="text-xl font-black text-textMain tracking-wide">语文素养</div><div class="text-xs text-textSub mt-1 font-medium">累计专注 23 小时</div></div>
+            </div>
+            <div class="bg-white rounded-3xl p-5 shadow-sm">
+                <div class="font-bold text-sm text-textMain mb-4">21天进度</div>
+                <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden mb-3"><div class="h-full bg-green-700 rounded-full w-[90%] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.2)]"></div></div>
+                <div class="text-center text-xs text-textSub font-bold">第 19 天 / 21 天</div>
+            </div>
+            <div class="bg-white rounded-3xl p-5 shadow-sm">
+                <div class="font-bold text-sm text-textMain mb-4">里程碑</div>
+                <div class="flex flex-col gap-4 relative">
+                    <div class="absolute left-[7px] top-2 bottom-2 w-px bg-green-100 -z-10"></div>
+                    <div class="flex items-center gap-3 text-sm text-green-600 font-bold bg-white"><div class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-green-600"></i></div> 第1天：种下种子</div>
+                    <div class="flex items-center gap-3 text-sm text-green-600 font-bold bg-white"><div class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-green-600"></i></div> 第3天：发芽</div>
+                    <div class="flex items-center gap-3 text-sm text-green-600 font-bold bg-white"><div class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-green-600"></i></div> 第7天：幼苗</div>
+                    <div class="flex items-center gap-3 text-sm text-green-600 font-bold bg-white"><div class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-green-600"></i></div> 第14天：小树</div>
+                    <div class="flex items-center gap-3 text-sm text-gray-400 font-medium bg-white"><div class="w-4 h-4 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center"><div class="w-1.5 h-1.5 rounded-full bg-gray-200"></div></div> 第21天：开花结果</div>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl p-5 shadow-sm">
+                <div class="flex justify-between items-center mb-5"><div class="font-bold text-sm text-textMain">专注记录</div><div class="text-[11px] text-green-600 font-bold">查看更多</div></div>
+                <div class="flex flex-col gap-4">
+                    <div class="flex justify-between text-[11px] font-bold items-center"><span class="w-16 text-textSub">3月25日</span><span class="flex-1 text-center text-gray-300">未打卡</span><span class="w-16 flex justify-end"><button class="bg-orange-50 text-orange-500 border border-orange-200 px-2.5 py-1 rounded-md text-[10px] shadow-sm">补签</button></span></div>
+                    <div class="flex justify-between text-[11px] font-bold items-center"><span class="w-16 text-textSub">3月24日</span><span class="flex-1 text-center text-textMain">背诵第5课</span><span class="w-16 text-right text-textSub">25分钟</span></div>
+                    <div class="flex justify-between text-[11px] font-bold items-center"><span class="w-16 text-textSub">3月23日</span><span class="flex-1 text-center text-textMain">默写生字</span><span class="w-16 text-right text-textSub">20分钟</span></div>
+                </div>
+            </div>
+            <div class="flex gap-4 mb-4">
+                <button class="flex-1 py-3.5 bg-white border border-gray-200 text-accent font-bold rounded-2xl shadow-sm">返回果园</button>
+                <button class="flex-1 py-3.5 bg-white border border-accent text-accent font-bold rounded-2xl shadow-sm">开始专注</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

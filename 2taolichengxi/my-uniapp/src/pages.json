@@ -1,0 +1,97 @@
+{
+  "pages": [
+    {
+      "path": "pages/onboarding/onboarding",
+      "style": {
+        "navigationBarTitleText": "欢迎",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/orchard/orchard",
+      "style": {
+        "navigationBarTitleText": "我的果园",
+        "navigationStyle": "custom"
+      }
+    },
+
+    {
+      "path": "pages/detail/detail",
+      "style": {
+        "navigationBarTitleText": "习惯详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/create/create",
+      "style": {
+        "navigationBarTitleText": "创建习惯",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/statistics/statistics",
+      "style": {
+        "navigationBarTitleText": "数据分析",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/focus/focus",
+      "style": {
+        "navigationBarTitleText": "专注计时",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页",
+        "navigationStyle": "custom"
+      }
+    },
+   {
+      "path": "pages/finish/finish",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "My UniApp",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#00C48C",
+    "list": [
+      {
+        "pagePath": "pages/orchard/orchard",
+        "iconPath": "static/tabbar/orchard.png",
+        "selectedIconPath": "static/tabbar/orchard-active.png",
+        "text": "果园"
+      },
+      {
+        "pagePath": "pages/statistics/statistics",
+        "iconPath": "static/tabbar/statistics.png",
+        "selectedIconPath": "static/tabbar/statistics-active.png",
+        "text": "统计"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "iconPath": "static/tabbar/profile.png",
+        "selectedIconPath": "static/tabbar/profile-active.png",
+        "text": "我的"
+      }
+    ]
+  }
+}

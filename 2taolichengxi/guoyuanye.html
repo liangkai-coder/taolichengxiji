@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3_果园首页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#FFD13B',primaryDark:'#FFB800',accent:'#00C48C',accentLight:'#E5F9F4',bg:'#F5F7FA',card:'#FFFFFF',textMain:'#333333',textSub:'#888888'},boxShadow:{'soft':'0 4px 20px rgba(0,0,0,0.05)','float':'0 8px 30px rgba(0,196,140,0.3)'}}}}</script>
+    <style>body{background:#e2e8f0;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;font-family:sans-serif} #app-container{width:375px;height:812px;background:#F5F7FA;position:relative;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);border-radius:40px;border:8px solid #1a202c} .page{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;background:#F5F7FA} ::-webkit-scrollbar{display:none}</style>
+</head>
+<body>
+<div id="app-container">
+    <div class="page pb-32">
+        <div class="bg-gradient-to-br from-emerald-400 to-teal-500 pt-14 pb-16 px-6 rounded-b-[40px] relative text-white shadow-md shrink-0">
+            <div class="flex justify-between items-center mb-6">
+                <div><h1 class="text-2xl font-bold mb-1">早安，小探险家！</h1><p class="text-white/80 text-sm">今天有 2 个习惯待打卡</p></div>
+                <div class="flex gap-2">
+                    <div class="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1 text-sm font-bold"><span>🪙</span> 120</div>
+                    <button class="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center justify-center gap-1 text-sm font-bold"><i data-lucide="share-2" class="w-4 h-4 text-white"></i> 分享</button>
+                </div>
+            </div>
+            <div class="absolute -bottom-10 left-6 right-6 bg-white rounded-2xl p-4 shadow-soft flex justify-between items-center text-textMain">
+                <div class="text-center flex-1"><div class="text-xs text-textSub mb-1">累计专注</div><div class="font-bold text-xl"><span class="text-accent">42</span> <span class="text-sm font-normal">小时</span></div></div>
+                <div class="w-px h-8 bg-gray-100"></div>
+                <div class="text-center flex-1"><div class="text-xs text-textSub mb-1">收获果实</div><div class="font-bold text-xl">15 <span class="text-sm font-normal">颗</span></div></div>
+                <div class="w-px h-8 bg-gray-100"></div>
+                <div class="text-center flex-1"><div class="text-xs text-textSub mb-1">21天徽章</div><div class="font-bold text-xl text-primaryDark">2 <span class="text-sm font-normal">枚</span></div></div>
+            </div>
+        </div>
+
+        <div class="mt-16 px-5">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-bold text-textMain">我的果园</h2>
+                <div class="bg-gray-200/50 p-1 rounded-xl flex items-center"><button class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white shadow-sm text-textMain">卡片</button><button class="px-3 py-1.5 rounded-lg text-[11px] font-bold text-gray-500">全景</button></div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-3xl p-4 shadow-sm relative overflow-hidden flex flex-col items-center min-h-[170px] cursor-pointer">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-accent"></div>
+                    <div class="bg-accentLight text-accent text-[10px] font-bold px-2 py-0.5 rounded-br-lg absolute top-1 left-0 h-5 flex items-center z-10">幼苗期</div>
+                    <div class="absolute top-1 left-[55%] transform -translate-x-1/2 group z-10">
+                        <div class="bg-orange-50 text-orange-500 text-[10px] font-bold px-2 py-0.5 rounded-full h-5 border border-orange-100 flex items-center justify-center">可补卡</div>
+                    </div>
+                    <div class="absolute top-1 right-1.5 text-gray-300 p-1.5 h-5 flex items-center justify-center z-10"><i data-lucide="menu" class="w-4 h-4"></i></div>
+                    <div class="w-20 h-20 bg-bg rounded-full flex items-center justify-center text-4xl mt-5 mb-2 shrink-0 relative z-0">🍑</div>
+                    <div class="font-bold text-textMain text-sm mb-1 mt-1">语文素养</div>
+                    <div class="w-full mt-auto pt-2">
+                        <div class="flex justify-between text-[10px] text-textSub mb-1"><span>第3天</span><span>3/21</span></div>
+                        <div class="w-full bg-bg h-1.5 rounded-full overflow-hidden"><div class="bg-accent h-full rounded-full w-[15%]"></div></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-4 shadow-sm relative overflow-hidden flex flex-col items-center border border-primary/20 min-h-[170px] cursor-pointer">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+                    <div class="bg-orange-100 text-orange-500 text-[10px] font-bold px-2 py-0.5 rounded-br-lg absolute top-1 left-0 h-5 flex items-center z-10">结果期</div>
+                    <div class="absolute top-1 right-1.5 text-gray-300 p-1.5 h-5 flex items-center justify-center z-10"><i data-lucide="menu" class="w-4 h-4"></i></div>
+                    <div class="w-20 h-20 bg-yellow-50 rounded-full flex items-center justify-center text-4xl mt-5 mb-2 shrink-0 relative z-0">🍎</div>
+                    <div class="font-bold text-textMain text-sm mb-1 mt-1">英语听力</div>
+                    <div class="w-full mt-auto pt-2">
+                        <div class="flex justify-between text-[10px] text-textSub mb-1"><span>第20天</span><span class="text-primaryDark">20/21</span></div>
+                        <div class="w-full bg-bg h-1.5 rounded-full overflow-hidden"><div class="bg-primary h-full rounded-full w-[95%]"></div></div>
+                    </div>
+                </div>
+                
+                 <div class="bg-card border-2 border-dashed border-gray-200 rounded-3xl p-4 flex flex-col items-center justify-center text-gray-400 min-h-[170px] cursor-pointer">
+                    <div class="w-16 h-16 bg-bg rounded-full flex items-center justify-center mb-2"><i data-lucide="plus" class="w-8 h-8"></i></div>
+                    <div class="font-bold text-sm">种新树</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="absolute bottom-24 right-6 w-14 h-14 bg-gradient-to-r from-accent to-green-400 rounded-full shadow-float flex items-center justify-center text-white z-40"><i data-lucide="clipboard-paste" class="w-6 h-6"></i></button>
+
+        <div class="absolute bottom-0 w-full bg-white border-t border-gray-100 px-6 py-4 flex justify-between items-center z-30 pb-8">
+            <div class="flex flex-col items-center text-accent"><i data-lucide="home" class="w-6 h-6 mb-1"></i><span class="text-[10px] font-bold">果园</span></div>
+            <div class="flex flex-col items-center text-gray-300"><i data-lucide="bar-chart-2" class="w-6 h-6 mb-1"></i><span class="text-[10px] font-bold">统计</span></div>
+            <div class="flex flex-col items-center text-gray-300"><i data-lucide="user" class="w-6 h-6 mb-1"></i><span class="text-[10px] font-bold">我的</span></div>
+        </div>
+    </div>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

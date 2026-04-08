@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7_我的主页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#FFD13B',accent:'#00C48C',accentLight:'#E5F9F4',bg:'#F5F7FA',textMain:'#333333',textSub:'#888888'}}}}</script>
+    <style>body{background:#e2e8f0;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;font-family:sans-serif} #app-container{width:375px;height:812px;background:#F5F7FA;position:relative;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);border-radius:40px;border:8px solid #1a202c} .page{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;background:#F5F7FA} ::-webkit-scrollbar{display:none}</style>
+</head>
+<body>
+<div id="app-container">
+    <div class="page pb-32">
+        <div class="bg-white pt-14 pb-6 px-6 rounded-b-[40px] shadow-sm relative overflow-hidden shrink-0">
+            <div class="absolute top-0 right-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl transform translate-x-10 -translate-y-10"></div>
+            <div class="flex justify-between items-start mb-6 pt-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-gradient-to-tr from-accentLight to-emerald-200 rounded-full p-1 shadow-sm relative"><div class="w-full h-full bg-white rounded-full flex items-center justify-center text-3xl overflow-hidden border-2 border-white">👦</div><div class="absolute bottom-0 right-0 w-5 h-5 bg-primary text-white rounded-full flex items-center justify-center border-2 border-white"><i data-lucide="star" class="w-3 h-3 fill-white"></i></div></div>
+                    <div><h2 class="text-xl font-black text-textMain mb-1 tracking-wide">小探险家</h2><div class="flex items-center gap-1 bg-orange-50 text-orange-500 border border-orange-100 text-[10px] font-bold px-2.5 py-0.5 rounded-full w-max shadow-sm"><i data-lucide="crown" class="w-3 h-3"></i> 园艺学徒</div></div>
+                </div>
+                <button class="p-2 text-gray-400 bg-gray-50 rounded-full"><i data-lucide="settings" class="w-5 h-5"></i></button>
+            </div>
+            <div class="flex justify-around mt-6 pt-5 border-t border-gray-50/80">
+                <div class="flex flex-col items-center gap-1"><span class="font-black text-xl text-textMain">12</span><span class="text-[10px] text-textSub font-bold">养成习惯</span></div><div class="w-px h-8 bg-gray-100 mt-1"></div>
+                <div class="flex flex-col items-center gap-1"><span class="font-black text-xl text-accent">120</span><span class="text-[10px] text-textSub font-bold">水滴余额</span></div><div class="w-px h-8 bg-gray-100 mt-1"></div>
+                <div class="flex flex-col items-center gap-1"><span class="font-black text-xl text-textMain">365</span><span class="text-[10px] text-textSub font-bold">总打卡(次)</span></div>
+            </div>
+        </div>
+
+        <div class="p-5 flex flex-col gap-4">
+            <div class="bg-white rounded-3xl p-5 shadow-sm">
+                <div class="flex justify-between items-center mb-5"><div class="font-bold text-sm text-textMain">我的成就徽章</div><div class="text-[11px] text-textSub font-bold flex items-center gap-0.5">全部 <i data-lucide="chevron-right" class="w-3 h-3"></i></div></div>
+                <div class="flex justify-between">
+                    <div class="flex flex-col items-center gap-2"><div class="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-2xl border-2 border-orange-100 shadow-[0_2px_10px_rgba(251,146,60,0.2)]">🏅</div><span class="text-[10px] font-bold text-textMain">初级专注</span></div>
+                    <div class="flex flex-col items-center gap-2"><div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-2xl border-2 border-blue-100 shadow-[0_2px_10px_rgba(59,130,246,0.2)]">🏆</div><span class="text-[10px] font-bold text-textMain">早起鸟</span></div>
+                    <div class="flex flex-col items-center gap-2 opacity-50 grayscale"><div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-2xl border border-gray-200">👑</div><span class="text-[10px] font-bold text-textSub">21天达人</span></div>
+                    <div class="flex flex-col items-center gap-2 opacity-50 grayscale"><div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-2xl border border-gray-200">🌟</div><span class="text-[10px] font-bold text-textSub">大满贯</span></div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-3xl p-2 shadow-sm mb-4">
+                <button class="w-full p-4 flex items-center justify-between border-b border-gray-50"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-green-50 text-accent flex items-center justify-center"><i data-lucide="award" class="w-4 h-4"></i></div><span class="font-bold text-sm tracking-wide">成就与奖杯</span></div><i data-lucide="chevron-right" class="w-5 h-5 text-gray-300"></i></button>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 w-full bg-white border-t border-gray-100 px-6 py-4 flex justify-between items-center z-30 pb-8">
+            <div class="flex flex-col items-center text-gray-300"><i data-lucide="home" class="w-6 h-6 mb-1"></i><span class="text-[10px] font-bold">果园</span></div>
+            <div class="flex flex-col items-center text-gray-300"><i data-lucide="bar-chart-2" class="w-6 h-6 mb-1"></i><span class="text-[10px] font-bold">统计</span></div>
+            <div class="flex flex-col items-center text-accent"><i data-lucide="user" class="w-6 h-6 mb-1"></i><span class="text-[10px] font-bold">我的</span></div>
+        </div>
+    </div>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>
