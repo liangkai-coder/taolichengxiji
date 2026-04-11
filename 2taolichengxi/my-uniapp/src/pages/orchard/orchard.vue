@@ -1,261 +1,821 @@
 <script setup>
-// 空函数占位
+import { ref } from 'vue'
+
+const currentView = ref('card')
+const currentActionHabit = ref('')
+const currentActionColor = ref('green')
+const showActionMenu = ref(false)
+
+const habits = [
+  {
+    key: 'language',
+    name: '语文素养',
+    stage: '幼苗期',
+    stageClass: 'green',
+    status: '可补卡',
+    dayLabel: '第3天',
+    progressText: '3/21',
+    progress: '15%',
+    fruitClass: 'orange',
+    progressClass: 'green',
+  },
+  {
+    key: 'english',
+    name: '英语听力',
+    stage: '结果期',
+    stageClass: 'orange',
+    status: '可补卡',
+    dayLabel: '第20天',
+    progressText: '20/21',
+    progress: '95%',
+    fruitClass: 'red',
+    progressClass: 'yellow',
+  },
+]
+
 function share() {
   console.log('share')
 }
 
 function switchView(type) {
-  console.log('switchView', type)
+  currentView.value = type
 }
 
 function viewHabitDetail(habit) {
   console.log('viewHabitDetail', habit)
+  uni.navigateTo({
+    url: '/pages/detail/detail',
+  })
 }
 
 function addNewHabit() {
   uni.navigateTo({
-    url: '/pages/create/create'
+    url: '/pages/create/create',
   })
 }
 
-function navigateTo(tab) {
-  console.log('navigateTo', tab)
+function openActionMenu(habit) {
+  currentActionHabit.value = habit.name
+  currentActionColor.value = habit.progressClass
+  showActionMenu.value = true
+}
+
+function closeActionMenu() {
+  showActionMenu.value = false
+}
+
+function editHabit() {
+  closeActionMenu()
+  uni.navigateTo({
+    url: '/pages/create/create',
+  })
 }
 </script>
 
 <template>
-  <view class="page pb-32">
-    <view class="pt-14 pb-16 px-6 relative text-white shadow-md shrink-0" style="background-image: linear-gradient(to bottom right, #10B981, #14B8A6); border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;">
-      <view class="flex justify-between items-center mb-6">
-        <view>
-          <text class="text-2xl font-bold mb-1">早安，小探险家！</text>
-          <text class="text-sm" style="color: rgba(255, 255, 255, 0.8);">今天有 2 个习惯待打卡</text>
+  <view class="page">
+    <view class="header-bg">
+      <view class="header-content">
+        <view class="greeting">
+          <text class="greeting-text">早安，小探险家！</text>
+          <text class="subtext">今天有 2 个习惯待打卡</text>
         </view>
-        <view class="flex gap-2">
-          <view class="backdrop-blur-md px-3 py-2 rounded-full flex items-center gap-1 text-sm font-bold" style="background-color: rgba(255, 255, 255, 0.2);">
-            <text>🪙</text>
-            <text>120</text>
+        <view class="header-actions">
+          <view class="coin-container">
+            <view class="coin-dot"></view>
+            <text class="coin-count">120</text>
           </view>
-          <button class="backdrop-blur-md px-3 py-2 rounded-full flex items-center justify-center gap-1 text-sm font-bold" @click="share" style="background-color: rgba(255, 255, 255, 0.2);">
-            <view class="w-4 h-4 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="5" r="3"/>
-                <circle cx="6" cy="12" r="3"/>
-                <circle cx="18" cy="19" r="3"/>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-              </svg>
-            </view>
+          <button class="share-button" @tap="share">
+            <svg class="share-icon" viewBox="0 0 24 24" fill="none">
+              <circle cx="18" cy="5" r="2.5" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="18" cy="19" r="2.5" stroke="currentColor" stroke-width="1.8" />
+              <path d="M8.2 11l7-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M8.2 13l7 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
             <text>分享</text>
           </button>
         </view>
       </view>
-      
-      <view class="absolute -bottom-10 left-6 right-6 bg-white rounded-2xl p-4 shadow-soft flex justify-between items-center text-textMain">
-        <view class="text-center flex-1">
-          <view class="text-xs text-textSub mb-1">累计专注</view>
-          <view class="font-bold text-xl">
-            <text class="text-accent">42</text>
-            <text class="text-sm font-normal"> 小时</text>
-          </view>
+    </view>
+
+    <view class="stats-card">
+      <view class="stat-item">
+        <text class="stat-label">累计专注</text>
+        <view class="stat-value">
+          <text class="stat-number green">42</text>
+          <text class="stat-unit">小时</text>
         </view>
-        <view class="w-px h-8 bg-gray-100"></view>
-        <view class="text-center flex-1">
-          <view class="text-xs text-textSub mb-1">收获果实</view>
-          <view class="font-bold text-xl">
-            <text>15</text>
-            <text class="text-sm font-normal"> 颗</text>
-          </view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-label">收获果实</text>
+        <view class="stat-value">
+          <text class="stat-number">15</text>
+          <text class="stat-unit">颗</text>
         </view>
-        <view class="w-px h-8 bg-gray-100"></view>
-        <view class="text-center flex-1">
-          <view class="text-xs text-textSub mb-1">21天徽章</view>
-          <view class="font-bold text-xl text-primaryDark">
-            <text>2</text>
-            <text class="text-sm font-normal"> 枚</text>
-          </view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-label">21天徽章</text>
+        <view class="stat-value">
+          <text class="stat-number yellow">2</text>
+          <text class="stat-unit">枚</text>
         </view>
       </view>
     </view>
 
-    <view class="mt-16 px-5">
-      <view class="flex justify-between items-center mb-4">
-        <text class="text-lg font-bold text-textMain">我的果园</text>
-        <view class="p-1 rounded-xl flex items-center" style="background-color: rgba(229, 231, 235, 0.5);">
-          <button class="px-3 py-2 rounded-lg font-bold bg-white shadow-sm text-textMain" @click="switchView('card')" style="font-size: 11px;">卡片</button>
-          <button class="px-3 py-2 rounded-lg font-bold text-gray-500" @click="switchView('panorama')" style="font-size: 11px;">全景</button>
-        </view>
+    <view class="section-header">
+      <text class="section-title">我的果园</text>
+      <view class="view-switcher">
+        <button class="switch-button" :class="{ active: currentView === 'card' }" @tap="switchView('card')">卡片</button>
+        <button class="switch-button" :class="{ active: currentView === 'panorama' }" @tap="switchView('panorama')">全景</button>
       </view>
-      
-      <view class="grid grid-cols-2 gap-4">
-        <view class="bg-white rounded-3xl p-4 shadow-sm relative overflow-hidden flex flex-col items-center cursor-pointer" @click="viewHabitDetail('语文素养')" style="min-height: 170px;">
-          <view class="absolute top-0 left-0 w-full h-1 bg-accent"></view>
-          <view class="bg-accentLight text-accent font-bold px-2 py-1 rounded-br-lg absolute top-1 left-0 h-5 flex items-center z-10" style="font-size: 10px;">幼苗期</view>
-          <view class="absolute top-1 z-10" style="left: 55%; transform: translateX(-50%);">
-            <view class="bg-orange-50 text-orange-500 font-bold px-2 py-1 rounded-full h-5 border border-orange-100 flex items-center justify-center" style="font-size: 10px;">可补卡</view>
+    </view>
+
+    <view class="habit-list">
+      <view v-if="currentView === 'card'" class="card-grid">
+        <view
+          v-for="habit in habits"
+          :key="habit.key"
+          class="habit-card"
+          :class="[habit.stageClass === 'orange' ? 'habit-card-yellow' : 'habit-card-green']"
+          @tap="viewHabitDetail(habit.name)"
+        >
+          <view class="habit-top-line" :class="habit.stageClass === 'orange' ? 'line-yellow' : 'line-green'"></view>
+          <view class="habit-stage" :class="habit.stageClass === 'orange' ? 'stage-orange' : 'stage-green'">
+            {{ habit.stage }}
           </view>
-          <view class="absolute top-1 right-2 text-gray-300 p-2 h-5 flex items-center justify-center z-10">
-            <view class="w-4 h-4 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="1"/>
-                <circle cx="19" cy="12" r="1"/>
-                <circle cx="5" cy="12" r="1"/>
-              </svg>
+          <view class="habit-status">{{ habit.status }}</view>
+          <view class="more-button" @tap.stop="openActionMenu(habit)">
+            <view class="menu-line"></view>
+            <view class="menu-line"></view>
+            <view class="menu-line"></view>
+          </view>
+
+          <view class="habit-icon-wrap" :class="habit.fruitClass === 'red' ? 'fruit-wrap-yellow' : 'fruit-wrap-green'">
+            <svg v-if="habit.fruitClass === 'orange'" class="fruit-icon" viewBox="0 0 64 64">
+              <path d="M33 18c1-5 4-8 9-9 1 4 0 7-2 10" fill="#22C55E" />
+              <path d="M31 19c-4-5-9-7-15-6 2 5 6 8 11 9" fill="#10B981" />
+              <path d="M32 22c9 0 18 7 18 17s-8 17-18 17-18-7-18-17 9-17 18-17z" fill="#FF8A34" />
+            </svg>
+            <svg v-else class="fruit-icon" viewBox="0 0 64 64">
+              <path d="M33 18c1-5 4-8 9-9 1 4 0 7-2 10" fill="#22C55E" />
+              <path d="M31 19c-4-5-9-7-15-6 2 5 6 8 11 9" fill="#10B981" />
+              <path d="M24 23c4 0 7 2 8 5 1-3 4-5 8-5 7 0 13 6 13 14 0 9-7 17-21 17S11 46 11 37c0-8 6-14 13-14z" fill="#FF3B30" />
+            </svg>
+          </view>
+
+          <text class="habit-name">{{ habit.name }}</text>
+
+          <view class="habit-progress">
+            <view class="progress-info">
+              <text>{{ habit.dayLabel }}</text>
+              <text :class="habit.progressClass === 'yellow' ? 'progress-text-yellow' : ''">{{ habit.progressText }}</text>
             </view>
-          </view>
-          <view class="w-20 h-20 bg-bg rounded-full flex items-center justify-center text-4xl mt-5 mb-2 shrink-0 relative z-0">🍑</view>
-          <text class="font-bold text-textMain text-sm mb-1 mt-1">语文素养</text>
-          <view class="w-full mt-auto pt-2">
-            <view class="flex justify-between text-textSub mb-1" style="font-size: 10px;">
-            <text>第3天</text>
-            <text>3/21</text>
-          </view>
-          <view class="w-full bg-bg h-2 rounded-full overflow-hidden">
-            <view class="bg-accent h-full rounded-full" style="width: 15%;"></view>
-          </view>
+            <view class="progress-bar">
+              <view
+                class="progress-fill"
+                :class="habit.progressClass === 'yellow' ? 'fill-yellow' : 'fill-green'"
+                :style="{ width: habit.progress }"
+              ></view>
+            </view>
           </view>
         </view>
 
-        <view class="bg-white rounded-3xl p-4 shadow-sm relative overflow-hidden flex flex-col items-center border cursor-pointer" @click="viewHabitDetail('英语听力')" style="border-color: rgba(255, 209, 59, 0.2); min-height: 170px;">
-          <view class="absolute top-0 left-0 w-full h-1 bg-primary"></view>
-          <view class="bg-orange-100 text-orange-500 font-bold px-2 py-1 rounded-br-lg absolute top-1 left-0 h-5 flex items-center z-10" style="font-size: 10px;">结果期</view>
-          <view class="absolute top-1 right-2 text-gray-300 p-2 h-5 flex items-center justify-center z-10">
-            <view class="w-4 h-4 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="1"/>
-                <circle cx="19" cy="12" r="1"/>
-                <circle cx="5" cy="12" r="1"/>
-              </svg>
-            </view>
+        <view class="habit-card add-card" @tap="addNewHabit">
+          <view class="add-icon">
+            <svg class="add-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M12 6v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M6 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
           </view>
-          <view class="w-20 h-20 bg-yellow-50 rounded-full flex items-center justify-center text-4xl mt-5 mb-2 shrink-0 relative z-0">🍎</view>
-          <text class="font-bold text-textMain text-sm mb-1 mt-1">英语听力</text>
-          <view class="w-full mt-auto pt-2">
-            <view class="flex justify-between text-textSub mb-1" style="font-size: 10px;">
-            <text>第20天</text>
-            <text class="text-primaryDark">20/21</text>
-          </view>
-          <view class="w-full bg-bg h-2 rounded-full overflow-hidden">
-            <view class="bg-primary h-full rounded-full" style="width: 95%;"></view>
-          </view>
-          </view>
+          <text class="add-text">种新树</text>
         </view>
-        
-        <view class="bg-card border-2 border-dashed border-gray-200 rounded-3xl p-4 flex flex-col items-center justify-center text-gray-400 cursor-pointer" @click="addNewHabit" style="min-height: 170px;">
-          <view class="w-16 h-16 bg-bg rounded-full flex items-center justify-center mb-2">
-            <view class="w-8 h-8 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"/>
-                <line x1="5" y1="12" x2="19" y2="12"/>
-              </svg>
-            </view>
-          </view>
-          <text class="font-bold text-sm">种新树</text>
+      </view>
+
+      <view v-else class="panorama-view">
+        <view class="panorama-container">
+          <image src="https://img.yzcdn.cn/vant/apple-1.jpg" mode="aspectFit" class="panorama-image" />
         </view>
       </view>
     </view>
 
-    <button class="absolute bottom-24 right-6 w-14 h-14 bg-gradient-to-r from-accent to-green-400 rounded-full shadow-float flex items-center justify-center text-white z-40" @click="addNewHabit">
-      <view class="w-6 h-6 flex items-center justify-center">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-        </svg>
-      </view>
+    <button class="add-button" @tap="addNewHabit">
+      <svg class="float-icon" viewBox="0 0 24 24" fill="none">
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="8" y="2.5" width="8" height="4" rx="1" stroke="currentColor" stroke-width="1.8" />
+        <path d="M12 11v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M9 14h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
     </button>
 
-    <view class="absolute bottom-0 w-full bg-white border-t border-gray-100 px-6 py-4 flex justify-between items-center z-30 pb-8">
-      <view class="flex flex-col items-center text-accent" @click="navigateTo('orchard')">
-        <view class="w-6 h-6 mb-1 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
+    <view v-if="showActionMenu" class="action-menu" @tap="closeActionMenu">
+      <view class="action-menu-content" @tap.stop>
+        <view class="action-menu-header">
+          <view class="action-menu-title">
+            <view class="action-habit-icon" :class="currentActionColor === 'yellow' ? 'fruit-wrap-yellow' : 'fruit-wrap-green'">
+              <svg v-if="currentActionColor !== 'yellow'" class="action-fruit-icon" viewBox="0 0 64 64">
+                <path d="M33 18c1-5 4-8 9-9 1 4 0 7-2 10" fill="#22C55E" />
+                <path d="M31 19c-4-5-9-7-15-6 2 5 6 8 11 9" fill="#10B981" />
+                <path d="M32 22c9 0 18 7 18 17s-8 17-18 17-18-7-18-17 9-17 18-17z" fill="#FF8A34" />
+              </svg>
+              <svg v-else class="action-fruit-icon" viewBox="0 0 64 64">
+                <path d="M33 18c1-5 4-8 9-9 1 4 0 7-2 10" fill="#22C55E" />
+                <path d="M31 19c-4-5-9-7-15-6 2 5 6 8 11 9" fill="#10B981" />
+                <path d="M24 23c4 0 7 2 8 5 1-3 4-5 8-5 7 0 13 6 13 14 0 9-7 17-21 17S11 46 11 37c0-8 6-14 13-14z" fill="#FF3B30" />
+              </svg>
+            </view>
+            <text class="action-habit-name">{{ currentActionHabit }}</text>
+          </view>
+          <button class="close-button" @tap="closeActionMenu">
+            <text class="close-text">×</text>
+          </button>
         </view>
-        <text class="font-bold" style="font-size: 10px;">果园</text>
-      </view>
-      <view class="flex flex-col items-center text-gray-300" @click="navigateTo('statistics')">
-        <view class="w-6 h-6 mb-1 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="20" x2="18" y2="10"/>
-            <line x1="12" y1="20" x2="12" y2="4"/>
-            <line x1="6" y1="20" x2="6" y2="14"/>
-          </svg>
+
+        <view class="action-buttons">
+          <button class="action-button primary" @tap="viewHabitDetail(currentActionHabit); closeActionMenu()">
+            <svg class="action-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M14 3v6h6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M8 13h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M8 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <text>习惯详情</text>
+          </button>
+          <button class="action-button secondary" @tap="editHabit">
+            <svg class="action-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M4 20h4l10-10a2.1 2.1 0 0 0-3-3L5 17v3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+            <text>编辑习惯</text>
+          </button>
+          <button class="action-button danger" @tap="closeActionMenu">
+            <svg class="action-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M7 7v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+            <text>删除此习惯</text>
+          </button>
         </view>
-        <text class="font-bold" style="font-size: 10px;">统计</text>
-      </view>
-      <view class="flex flex-col items-center text-gray-300" @click="navigateTo('profile')">
-        <view class="w-6 h-6 mb-1 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-        </view>
-        <text class="font-bold" style="font-size: 10px;">我的</text>
       </view>
     </view>
   </view>
 </template>
 
-<style>
+<style scoped>
 .page {
   min-height: 100vh;
-  background-color: #F5F7FA;
+  background: #f5f7fa;
+  padding-bottom: 140rpx;
 }
 
-.bg-accentLight {
-  background-color: #E5F9F4;
+.header-bg {
+  position: relative;
+  padding: 112rpx 48rpx 128rpx;
+  border-bottom-left-radius: 80rpx;
+  border-bottom-right-radius: 80rpx;
+  background: linear-gradient(135deg, #34d399 0%, #14b8a6 100%);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.05);
 }
 
-.bg-bg {
-  background-color: #F5F7FA;
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24rpx;
 }
 
-.bg-primary {
-  background-color: #FFD13B;
+.greeting {
+  flex: 1;
+  color: #fff;
 }
 
-.bg-card {
-  background-color: #FFFFFF;
+.greeting-text {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 52rpx;
+  line-height: 1.15;
+  font-weight: 700;
 }
 
-.text-accent {
-  color: #00C48C;
+.subtext {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.88);
 }
 
-.text-textMain {
-  color: #333333;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
 }
 
-.text-textSub {
-  color: #888888;
+.coin-container,
+.share-button {
+  height: 68rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 700;
 }
 
-.text-primaryDark {
-  color: #FFB800;
+.coin-dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe89f 0%, #ffc938 65%, #f59e0b 100%);
+  box-shadow: 0 0 0 4rpx rgba(255, 209, 59, 0.16);
 }
 
-.border-accent {
-  border-color: #00C48C;
+.coin-count {
+  line-height: 1;
 }
 
-.shadow-soft {
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+.share-button::after,
+.switch-button::after,
+.more-button::after,
+.add-button::after,
+.close-button::after,
+.action-button::after {
+  border: none;
 }
 
-.shadow-float {
-  box-shadow: 0 8px 30px rgba(0,196,140,0.3);
+.share-icon {
+  width: 28rpx;
+  height: 28rpx;
 }
 
-.grid {
-  display: grid;
+.stats-card {
+  position: relative;
+  z-index: 2;
+  margin: -64rpx 48rpx 0;
+  padding: 28rpx 24rpx;
+  background: #fff;
+  border-radius: 32rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
 }
 
-.grid-cols-2 {
-  grid-template-columns: repeat(2, 1fr);
+.stat-item {
+  flex: 1;
+  text-align: center;
 }
 
-.gap-4 {
-  gap: 1rem;
+.stat-label {
+  display: block;
+  margin-bottom: 8rpx;
+  font-size: 20rpx;
+  color: #888;
+}
+
+.stat-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.stat-number {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.stat-number.green {
+  color: #00c48c;
+}
+
+.stat-number.yellow {
+  color: #ffb800;
+}
+
+.stat-unit {
+  font-size: 24rpx;
+  color: #555;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 64rpx;
+  background: #f0f0f0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 44rpx 40rpx 28rpx;
+}
+
+.section-title {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.view-switcher {
+  padding: 6rpx;
+  border-radius: 24rpx;
+  background: rgba(229, 231, 235, 0.5);
+  display: flex;
+  align-items: center;
+}
+
+.switch-button {
+  min-width: 74rpx;
+  height: 52rpx;
+  padding: 0 22rpx;
+  border-radius: 18rpx;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 52rpx;
+}
+
+.switch-button.active {
+  background: #fff;
+  color: #333;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.habit-list {
+  padding: 0 40rpx;
+}
+
+.card-grid {
+  overflow: hidden;
+}
+
+.habit-card {
+  position: relative;
+  float: left;
+  overflow: hidden;
+  width: 308rpx;
+  margin-right: 14rpx;
+  margin-bottom: 24rpx;
+  min-height: 340rpx;
+  padding: 52rpx 24rpx 24rpx;
+  border-radius: 32rpx;
+  background: #fff;
+  box-shadow: 0 6rpx 18rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.habit-card:nth-child(2n) {
+  margin-right: 0;
+}
+
+.habit-card-green {
+  border: 2rpx solid transparent;
+}
+
+.habit-card-yellow {
+  border: 2rpx solid rgba(255, 209, 59, 0.28);
+}
+
+.habit-top-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8rpx;
+}
+
+.line-green {
+  background: #00c48c;
+}
+
+.line-yellow {
+  background: #ffd13b;
+}
+
+.habit-stage {
+  position: absolute;
+  top: 12rpx;
+  left: 0;
+  z-index: 2;
+  height: 36rpx;
+  padding: 0 14rpx;
+  border-bottom-right-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  font-size: 18rpx;
+  font-weight: 700;
+}
+
+.stage-green {
+  background: #e5f9f4;
+  color: #00c48c;
+}
+
+.stage-orange {
+  background: #ffedd5;
+  color: #fb923c;
+}
+
+.habit-status {
+  position: absolute;
+  top: 12rpx;
+  left: 96rpx;
+  z-index: 2;
+  height: 36rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #fed7aa;
+  background: #fff7ed;
+  color: #f97316;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.more-button {
+  position: absolute;
+  top: 12rpx;
+  right: 14rpx;
+  z-index: 2;
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5rpx;
+  background: transparent;
+}
+
+.menu-line {
+  width: 20rpx;
+  height: 4rpx;
+  border-radius: 999rpx;
+  background: #111827;
+}
+
+.habit-icon-wrap {
+  width: 128rpx;
+  height: 128rpx;
+  margin: 26rpx 0 18rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fruit-wrap-green {
+  background: #f5f7fa;
+}
+
+.fruit-wrap-yellow {
+  background: #fefce8;
+}
+
+.fruit-icon {
+  width: 74rpx;
+  height: 74rpx;
+}
+
+.habit-name {
+  margin-bottom: 18rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.habit-progress {
+  width: 100%;
+  margin-top: auto;
+}
+
+.progress-info {
+  margin-bottom: 10rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20rpx;
+  color: #888;
+}
+
+.progress-text-yellow {
+  color: #ffb800;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10rpx;
+  border-radius: 999rpx;
+  background: #f5f7fa;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999rpx;
+}
+
+.fill-green {
+  background: #00c48c;
+}
+
+.fill-yellow {
+  background: #ffd13b;
+}
+
+.add-card {
+  display: flex;
+  min-height: 340rpx;
+  border: 2rpx dashed #e5e7eb;
+  box-shadow: none;
+  justify-content: center;
+}
+
+.add-icon {
+  width: 96rpx;
+  height: 96rpx;
+  margin-bottom: 18rpx;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+}
+
+.add-icon-svg {
+  width: 42rpx;
+  height: 42rpx;
+}
+
+.add-text {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #9ca3af;
+}
+
+.panorama-view {
+  padding-top: 8rpx;
+}
+
+.panorama-container {
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 24rpx;
+  box-shadow: 0 6rpx 18rpx rgba(0, 0, 0, 0.05);
+}
+
+.panorama-image {
+  width: 100%;
+  height: 420rpx;
+}
+
+.add-button {
+  position: fixed;
+  right: 36rpx;
+  bottom: 110rpx;
+  z-index: 30;
+  width: 92rpx;
+  height: 92rpx;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #00c48c 0%, #4ade80 100%);
+  box-shadow: 0 12rpx 32rpx rgba(0, 196, 140, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.float-icon {
+  width: 42rpx;
+  height: 42rpx;
+}
+
+.action-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: flex-end;
+}
+
+.action-menu-content {
+  width: 100%;
+  padding: 40rpx 40rpx 84rpx;
+  border-top-left-radius: 36rpx;
+  border-top-right-radius: 36rpx;
+  background: #fff;
+}
+
+.action-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36rpx;
+  padding-right: 8rpx;
+}
+
+.action-menu-title {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.action-habit-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-fruit-icon {
+  width: 42rpx;
+  height: 42rpx;
+}
+
+.action-habit-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.close-button {
+  width: 72rpx;
+  height: 72rpx;
+  padding: 0;
+  margin-right: -6rpx;
+  border-radius: 50%;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+}
+
+.close-text {
+  font-size: 40rpx;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.close-icon,
+.action-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.action-button {
+  width: 100%;
+  height: 96rpx;
+  padding: 0 28rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.action-button.primary {
+  background: #00c48c;
+  color: #fff;
+}
+
+.action-button.secondary {
+  border: 2rpx solid #00c48c;
+  background: #fff;
+  color: #00c48c;
+}
+
+.action-button.danger {
+  border: 2rpx solid #fecaca;
+  background: #fef2f2;
+  color: #ef4444;
 }
 </style>

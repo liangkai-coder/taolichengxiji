@@ -1,7 +1,6 @@
 <script setup>
-// 空函数占位
 function goBack() {
-  console.log('goBack')
+  uni.navigateBack()
 }
 
 function showMore() {
@@ -17,163 +16,461 @@ function signIn() {
 }
 
 function returnToOrchard() {
-  console.log('returnToOrchard')
+  uni.switchTab({
+    url: '/pages/orchard/orchard',
+  })
 }
 
 function startFocus() {
-  console.log('startFocus')
+  uni.navigateTo({
+    url: '/pages/focus/focus',
+  })
 }
 </script>
 
 <template>
-  <view class="page pb-10">
-    <view class="pt-12 pb-4 px-5 flex justify-between items-center bg-white sticky top-0 z-20" style="box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
-      <button class="p-2 bg-bg rounded-full text-textMain" @click="goBack">
-        <view class="w-5 h-5 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m15 18-6-6 6-6"/>
-          </svg>
-        </view>
+  <view class="page">
+    <view class="topbar">
+      <button class="nav-btn" @tap="goBack">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </button>
-      <text class="font-bold text-lg text-textMain tracking-wide">习惯详情</text>
-      <view class="w-9 flex justify-center text-textMain" @click="showMore">
-        <view class="w-5 h-5 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="1"/>
-            <circle cx="19" cy="12" r="1"/>
-            <circle cx="5" cy="12" r="1"/>
-          </svg>
-        </view>
+      <text class="topbar-title">习惯详情</text>
+      <view class="topbar-more" @tap="showMore">
+        <view class="topbar-dot"></view>
+        <view class="topbar-dot"></view>
+        <view class="topbar-dot"></view>
       </view>
     </view>
-    
-    <view class="p-5 flex flex-col gap-4">
-      <view class="bg-white rounded-3xl p-5 shadow-sm flex items-center justify-between">
-        <view class="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-gray-100">🌸</view>
-        <view class="flex flex-col justify-center items-end">
-          <text class="text-xl font-black text-textMain tracking-wide">语文素养</text>
-          <text class="text-xs text-textSub mt-1 font-medium">累计专注 23 小时</text>
+
+    <view class="content">
+      <view class="card hero-card">
+        <view class="hero-icon-wrap">
+          <svg class="hero-icon" viewBox="0 0 64 64">
+            <path d="M33 18c1-5 4-8 9-9 1 4 0 7-2 10" fill="#22C55E" />
+            <path d="M31 19c-4-5-9-7-15-6 2 5 6 8 11 9" fill="#10B981" />
+            <path d="M32 22c9 0 18 7 18 17s-8 17-18 17-18-7-18-17 9-17 18-17z" fill="#FF8A34" />
+          </svg>
+        </view>
+        <view class="hero-texts">
+          <text class="hero-title">语文素养</text>
+          <text class="hero-subtitle">累计专注 23 小时</text>
         </view>
       </view>
-      
-      <view class="bg-white rounded-3xl p-5 shadow-sm">
-        <text class="font-bold text-sm text-textMain mb-4">21天进度</text>
-        <view class="w-full h-2 bg-gray-100 rounded-full overflow-hidden mb-3">
-          <view class="h-full bg-green-700 rounded-full" style="width: 90%; box-shadow: inset 0 -1px 2px rgba(0,0,0,0.2);"></view>
+
+      <view class="card">
+        <text class="section-title">21天进度</text>
+        <view class="progress-track">
+          <view class="progress-fill"></view>
         </view>
-        <text class="text-center text-xs text-textSub font-bold">第 19 天 / 21 天</text>
+        <text class="progress-caption">第 19 天 / 21 天</text>
       </view>
-      
-      <view class="bg-white rounded-3xl p-5 shadow-sm">
-        <text class="font-bold text-sm text-textMain mb-4">里程碑</text>
-        <view class="flex flex-col gap-4 relative">
-          <view class="absolute top-2 bottom-2 w-px bg-green-100 -z-10" style="left: 7px;"></view>
-          <view class="flex items-center gap-3 text-sm text-green-600 font-bold bg-white">
-            <view class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center">
-              <view class="w-3 h-3 flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"/>
-                </svg>
-              </view>
+
+      <view class="card">
+        <text class="section-title">里程碑</text>
+        <view class="milestone-list">
+          <view class="milestone-line"></view>
+
+          <view class="milestone-item">
+            <view class="milestone-dot milestone-dot-done">
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </view>
-            <text>第1天：种下种子</text>
+            <text class="milestone-text milestone-text-done">第1天：种下种子</text>
           </view>
-          <view class="flex items-center gap-3 text-sm text-green-600 font-bold bg-white">
-            <view class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center">
-              <view class="w-3 h-3 flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"/>
-                </svg>
-              </view>
+
+          <view class="milestone-item">
+            <view class="milestone-dot milestone-dot-done">
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </view>
-            <text>第3天：发芽</text>
+            <text class="milestone-text milestone-text-done">第3天：发芽</text>
           </view>
-          <view class="flex items-center gap-3 text-sm text-green-600 font-bold bg-white">
-            <view class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center">
-              <view class="w-3 h-3 flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"/>
-                </svg>
-              </view>
+
+          <view class="milestone-item">
+            <view class="milestone-dot milestone-dot-done">
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </view>
-            <text>第7天：幼苗</text>
+            <text class="milestone-text milestone-text-done">第7天：幼苗</text>
           </view>
-          <view class="flex items-center gap-3 text-sm text-green-600 font-bold bg-white">
-            <view class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center">
-              <view class="w-3 h-3 flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"/>
-                </svg>
-              </view>
+
+          <view class="milestone-item">
+            <view class="milestone-dot milestone-dot-done">
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </view>
-            <text>第14天：小树</text>
+            <text class="milestone-text milestone-text-done">第14天：小树</text>
           </view>
-          <view class="flex items-center gap-3 text-sm text-gray-400 font-medium bg-white">
-            <view class="w-4 h-4 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center">
-              <view class="w-2 h-2 rounded-full bg-gray-200"></view>
+
+          <view class="milestone-item">
+            <view class="milestone-dot milestone-dot-pending">
+              <view class="milestone-dot-inner"></view>
             </view>
-            <text>第21天：开花结果</text>
-          </view>
-        </view>
-      </view>
-      
-      <view class="bg-white rounded-3xl p-5 shadow-sm">
-        <view class="flex justify-between items-center mb-5">
-          <text class="font-bold text-sm text-textMain">专注记录</text>
-          <text class="text-green-600 font-bold" @click="viewMoreRecords" style="font-size: 11px;">查看更多</text>
-        </view>
-        <view class="flex flex-col gap-4">
-          <view class="flex justify-between font-bold items-center" style="font-size: 11px;">
-            <text class="w-16 text-textSub">3月25日</text>
-            <text class="flex-1 text-center text-gray-300">未打卡</text>
-            <view class="w-16 flex justify-end">
-              <button class="bg-orange-50 text-orange-500 border border-orange-200 px-2 py-1 rounded-md shadow-sm" @click="signIn" style="font-size: 10px;">补签</button>
-            </view>
-          </view>
-          <view class="flex justify-between font-bold items-center" style="font-size: 11px;">
-            <text class="w-16 text-textSub">3月24日</text>
-            <text class="flex-1 text-center text-textMain">背诵第5课</text>
-            <text class="w-16 text-right text-textSub">25分钟</text>
-          </view>
-          <view class="flex justify-between font-bold items-center" style="font-size: 11px;">
-            <text class="w-16 text-textSub">3月23日</text>
-            <text class="flex-1 text-center text-textMain">默写生字</text>
-            <text class="w-16 text-right text-textSub">20分钟</text>
+            <text class="milestone-text milestone-text-pending">第21天：开花结果</text>
           </view>
         </view>
       </view>
-      
-      <view class="flex gap-4 mb-4">
-        <button class="flex-1 py-4 bg-white border border-gray-200 text-accent font-bold rounded-2xl shadow-sm" @click="returnToOrchard">返回果园</button>
-        <button class="flex-1 py-4 bg-white border border-accent text-accent font-bold rounded-2xl shadow-sm" @click="startFocus">开始专注</button>
+
+      <view class="card">
+        <view class="record-head">
+          <text class="section-title">专注记录</text>
+          <text class="record-more" @tap="viewMoreRecords">查看更多</text>
+        </view>
+
+        <view class="record-list">
+          <view class="record-item">
+            <text class="record-date">3月25日</text>
+            <text class="record-center record-empty">未打卡</text>
+            <view class="record-end">
+              <button class="repair-btn" @tap="signIn">补签</button>
+            </view>
+          </view>
+
+          <view class="record-item">
+            <text class="record-date">3月24日</text>
+            <text class="record-center record-main">背诵第5课</text>
+            <text class="record-time">25分钟</text>
+          </view>
+
+          <view class="record-item">
+            <text class="record-date">3月23日</text>
+            <text class="record-center record-main">默写生字</text>
+            <text class="record-time">20分钟</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="bottom-actions">
+        <button class="action-btn action-btn-plain" @tap="returnToOrchard">返回果园</button>
+        <button class="action-btn action-btn-accent" @tap="startFocus">开始专注</button>
       </view>
     </view>
   </view>
 </template>
 
-<style>
+<style scoped>
 .page {
   min-height: 100vh;
-  background-color: #F5F7FA;
+  background: #f5f7fa;
 }
 
-.bg-bg {
-  background-color: #F5F7FA;
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 96rpx 40rpx 32rpx;
+  background: #fff;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.text-textMain {
-  color: #333333;
+.nav-btn {
+  width: 72rpx;
+  height: 72rpx;
+  padding: 0;
+  border-radius: 50%;
+  background: #f5f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
 }
 
-.text-textSub {
-  color: #888888;
+.nav-btn::after,
+.repair-btn::after,
+.action-btn::after {
+  border: none;
 }
 
-.text-accent {
-  color: #00C48C;
+.nav-icon {
+  width: 36rpx;
+  height: 36rpx;
 }
 
-.shadow-sm {
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+.topbar-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 2rpx;
+}
+
+.topbar-more {
+  width: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+}
+
+.topbar-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #333;
+}
+
+.content {
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 48rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.hero-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-icon-wrap {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 32rpx;
+  border: 2rpx solid #f3f4f6;
+  background: #f9fafb;
+  box-shadow: inset 0 6rpx 12rpx rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-icon {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.hero-texts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hero-title {
+  font-size: 40rpx;
+  line-height: 1.15;
+  font-weight: 900;
+  color: #333;
+  letter-spacing: 1rpx;
+}
+
+.hero-subtitle {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #888;
+}
+
+.section-title {
+  display: block;
+  margin-bottom: 28rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.progress-track {
+  width: 100%;
+  height: 20rpx;
+  border-radius: 999rpx;
+  background: #f3f4f6;
+  overflow: hidden;
+  margin-bottom: 18rpx;
+}
+
+.progress-fill {
+  width: 90%;
+  height: 100%;
+  border-radius: 999rpx;
+  background: #15803d;
+  box-shadow: inset 0 -2rpx 4rpx rgba(0, 0, 0, 0.18);
+}
+
+.progress-caption {
+  display: block;
+  text-align: center;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #888;
+}
+
+.milestone-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.milestone-line {
+  position: absolute;
+  left: 14rpx;
+  top: 12rpx;
+  bottom: 12rpx;
+  width: 2rpx;
+  background: #dcfce7;
+}
+
+.milestone-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  background: #fff;
+}
+
+.milestone-dot {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.milestone-dot-done {
+  background: #dcfce7;
+}
+
+.milestone-dot-pending {
+  background: #f9fafb;
+  border: 2rpx solid #e5e7eb;
+}
+
+.milestone-dot-inner {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #d1d5db;
+}
+
+.check-icon {
+  width: 18rpx;
+  height: 18rpx;
+  color: #16a34a;
+}
+
+.milestone-text {
+  font-size: 24rpx;
+}
+
+.milestone-text-done {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.milestone-text-pending {
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28rpx;
+}
+
+.record-head .section-title {
+  margin-bottom: 0;
+}
+
+.record-more {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #00c48c;
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.record-date,
+.record-time {
+  width: 120rpx;
+  color: #888;
+}
+
+.record-center {
+  flex: 1;
+  text-align: center;
+}
+
+.record-empty {
+  color: #d1d5db;
+}
+
+.record-main {
+  color: #333;
+}
+
+.record-end {
+  width: 120rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.repair-btn {
+  height: 44rpx;
+  padding: 0 18rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #fed7aa;
+  background: #fff7ed;
+  color: #f97316;
+  font-size: 18rpx;
+  font-weight: 700;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.bottom-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-btn-plain {
+  border: 2rpx solid #e5e7eb;
+  background: #fff;
+  color: #00c48c;
+}
+
+.action-btn-accent {
+  border: 2rpx solid #00c48c;
+  background: #fff;
+  color: #00c48c;
 }
 </style>

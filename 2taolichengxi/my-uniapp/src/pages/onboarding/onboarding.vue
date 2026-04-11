@@ -1,11 +1,23 @@
 <script setup>
-// 空函数占位
+import { ref } from 'vue'
+
+const habitName = ref('')
+const currentType = ref('tree')
+const selectedTree = ref('peach')
+const selectedPet = ref('dog')
+
 function switchObCompanionType(type) {
   console.log('switchObCompanionType', type)
+  currentType.value = type
 }
 
-function selectObCompanion(button, containerId, companion) {
-  console.log('selectObCompanion', button, containerId, companion)
+function selectObCompanion(companion) {
+  console.log('selectObCompanion', companion)
+  if (currentType.value === 'tree') {
+    selectedTree.value = companion
+  } else {
+    selectedPet.value = companion
+  }
 }
 
 function startFirstFocus() {
@@ -17,128 +29,286 @@ function startFirstFocus() {
 </script>
 
 <template>
-  <view id="view-onboarding" class="page active relative bg-gradient-to-b from-accentLight to-white">
-    <view class="absolute inset-0 overflow-hidden pointer-events-none z-0">
-      <view class="absolute -top-10 -right-10 w-40 h-40 rounded-full blur-2xl" style="background-color: rgba(255, 209, 59, 0.2);"></view>
-      <view class="absolute top-40 -left-10 w-32 h-32 rounded-full blur-xl" style="background-color: rgba(0, 196, 140, 0.2);"></view>
+  <view class="page">
+    <view class="page-bg">
+      <view class="bg-circle-1"></view>
+      <view class="bg-circle-2"></view>
     </view>
-    
-    <view class="relative flex flex-col items-center px-6 pt-10 pb-32 z-10 w-full">
-      <text class="text-3xl font-bold text-textMain mb-2 mt-4">欢迎来到桃李蹊园</text>
-      <text class="text-textSub mb-8">种一棵树，养一只宠，成一个习惯</text>
-      
-      <view class="w-64 h-64 flex-shrink-0 backdrop-blur-sm rounded-full shadow-soft flex items-center justify-center mb-8 border-4 border-white animate-float relative overflow-hidden" style="background-color: rgba(255, 255, 255, 0.5);">
-        <image src="https://picsum.photos/300/300" class="w-full h-full rounded-full object-cover"></image>
+
+    <view class="page-content">
+      <text class="main-title">欢迎来到桃李蹊园</text>
+      <text class="sub-title">种一棵树，养一只宠，成一个习惯</text>
+
+      <view class="illustration">
+        <image v-if="currentType === 'tree'" :src="'/static/images/tree-' + selectedTree + '.svg'" mode="aspectFit" class="illustration-img"/>
+        <image v-else :src="'/static/images/pet-' + selectedPet + '.svg'" mode="aspectFit" class="illustration-img"/>
       </view>
-      
-      <view class="w-full bg-white p-6 rounded-3xl shadow-soft flex-shrink-0">
-        <view class="mb-5 text-left">
-          <label class="block text-sm font-bold text-gray-700 mb-2">给习惯起个名字</label>
-          <input type="text" id="onboarding-habit-name" placeholder="例如：语文素养 / 每日阅读" class="w-full bg-bg rounded-xl px-4 py-3 text-textMain border border-transparent">
-        </view>
-        
-        <view class="mb-6 text-left">
-          <label class="block text-sm font-bold text-gray-700 mb-3">与谁同行？</label>
-          <view class="flex gap-3 mb-4">
-            <button id="ob-type-tree-btn" @click="switchObCompanionType('tree')" class="flex-1 py-3 bg-accentLight text-accent font-bold rounded-xl border-2 border-accent transition-all flex justify-center items-center gap-2">🌳 树</button>
-            <button id="ob-type-pet-btn" @click="switchObCompanionType('pet')" class="flex-1 py-3 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent transition-all flex justify-center items-center gap-2">🐰 宠</button>
-          </view>
 
-          <view id="ob-opts-tree" class="flex gap-2 transition-all">
-            <button id="ob-btn-peach" @click="selectObCompanion($event.target, 'ob-opts-tree', 'peach')" class="flex-1 py-2 bg-accentLight text-accent font-bold rounded-xl border-2 border-accent flex flex-col items-center justify-center gap-1 text-xs transition-all"><text class="text-xl">🍑</text> 桃树</button>
-            <button id="ob-btn-plum" @click="selectObCompanion($event.target, 'ob-opts-tree', 'plum')" class="flex-1 py-2 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-1 text-xs transition-all"><text class="text-xl">🍐</text> 李树</button>
-            <button id="ob-btn-apple" @click="selectObCompanion($event.target, 'ob-opts-tree', 'apple')" class="flex-1 py-2 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-1 text-xs transition-all"><text class="text-xl">🍎</text> 苹果树</button>
-          </view>
-
-          <view id="ob-opts-pet" class="hidden flex gap-2 transition-all">
-            <button id="ob-btn-dog" @click="selectObCompanion($event.target, 'ob-opts-pet', 'dog')" class="flex-1 py-2 bg-accentLight text-accent font-bold rounded-xl border-2 border-accent flex flex-col items-center justify-center gap-1 text-xs transition-all"><text class="text-xl">🐶</text> 狗</button>
-            <button id="ob-btn-rabbit" @click="selectObCompanion($event.target, 'ob-opts-pet', 'rabbit')" class="flex-1 py-2 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-1 text-xs transition-all"><text class="text-xl">🐰</text> 兔</button>
-            <button id="ob-btn-parrot" @click="selectObCompanion($event.target, 'ob-opts-pet', 'parrot')" class="flex-1 py-2 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-1 text-xs transition-all"><text class="text-xl">🦜</text> 鹦鹉</button>
-          </view>
+      <view class="form-card">
+        <view class="form-item">
+          <label class="form-label">给习惯起个名字</label>
+          <input type="text" v-model="habitName" placeholder="例如：语文素养 / 每日阅读" class="form-input">
         </view>
 
-        <button @click="startFirstFocus" class="w-full bg-primary text-textMain font-bold py-4 rounded-2xl shadow-md transition transform flex justify-center items-center gap-2 text-lg">
-          <text id="ob-action-text">浇水并开始</text>
-        </button>
+        <view class="form-item">
+          <label class="form-label">与谁同行？</label>
+          <view class="type-buttons">
+            <view class="type-btn" :class="{ 'active': currentType === 'tree' }" @tap="switchObCompanionType('tree')">
+              <text>🌳</text>
+              <text class="type-text">树</text>
+            </view>
+            <view class="type-btn" :class="{ 'active': currentType === 'pet' }" @tap="switchObCompanionType('pet')">
+              <text>🐰</text>
+              <text class="type-text">宠</text>
+            </view>
+          </view>
+
+          <view class="companion-buttons" v-if="currentType === 'tree'">
+            <view class="companion-btn" :class="{ 'active': selectedTree === 'peach' }" @tap="selectObCompanion('peach')">
+              <text class="companion-icon">🍑</text>
+              <text class="companion-text">桃树</text>
+            </view>
+            <view class="companion-btn" :class="{ 'active': selectedTree === 'pear' }" @tap="selectObCompanion('pear')">
+              <text class="companion-icon">🍐</text>
+              <text class="companion-text">李树</text>
+            </view>
+            <view class="companion-btn" :class="{ 'active': selectedTree === 'apple' }" @tap="selectObCompanion('apple')">
+              <text class="companion-icon">🍎</text>
+              <text class="companion-text">苹果树</text>
+            </view>
+          </view>
+
+          <view class="companion-buttons" v-if="currentType === 'pet'">
+            <view class="companion-btn" :class="{ 'active': selectedPet === 'dog' }" @tap="selectObCompanion('dog')">
+              <text class="companion-icon">🐶</text>
+              <text class="companion-text">狗</text>
+            </view>
+            <view class="companion-btn" :class="{ 'active': selectedPet === 'rabbit' }" @tap="selectObCompanion('rabbit')">
+              <text class="companion-icon">🐰</text>
+              <text class="companion-text">兔</text>
+            </view>
+            <view class="companion-btn" :class="{ 'active': selectedPet === 'bird' }" @tap="selectObCompanion('bird')">
+              <text class="companion-icon">🐦</text>
+              <text class="companion-text">鹦鹉</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="start-btn" @tap="startFirstFocus">
+          <text class="start-btn-text">浇水并开始</text>
+        </view>
       </view>
     </view>
   </view>
 </template>
 
-<style>
+<style scoped>
 .page {
   min-height: 100vh;
+  background: linear-gradient(to bottom, #E5F9F4, #ffffff);
+  position: relative;
+  overflow: hidden;
 }
 
-.illu-item {
-  opacity: 1;
-}
-
-.illu-item.hidden {
-  opacity: 0;
-  pointer-events: none;
+.page-bg {
   position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+.bg-circle-1 {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background-color: rgba(255, 209, 59, 0.2);
+  filter: blur(40px);
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+.bg-circle-2 {
+  position: absolute;
+  top: 160px;
+  left: -40px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background-color: rgba(0, 196, 140, 0.2);
+  filter: blur(24px);
 }
 
-/* 确保背景渐变和颜色正确 */
-.bg-gradient-to-b {
-  background-image: linear-gradient(to bottom, #E5F9F4, #ffffff);
+.page-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px 128px;
 }
 
-.bg-accentLight {
-  background-color: #E5F9F4;
-}
-
-.bg-accent {
-  background-color: #00C48C;
-}
-
-.bg-primary {
-  background-color: #FFD13B;
-}
-
-.bg-bg {
-  background-color: #F5F7FA;
-}
-
-.text-accent {
-  color: #00C48C;
-}
-
-.text-primary {
-  color: #FFD13B;
-}
-
-.text-textMain {
+.main-title {
+  font-size: 28px;
+  font-weight: bold;
   color: #333333;
+  margin-bottom: 8px;
+  margin-top: 16px;
 }
 
-.text-textSub {
+.sub-title {
+  font-size: 14px;
+  color: #888888;
+  margin-bottom: 32px;
+}
+
+.illustration {
+  width: 256px;
+  height: 256px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.illustration-img {
+  width: 200px;
+  height: 200px;
+}
+
+.form-card {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.form-item {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.form-input {
+  width: 100%;
+  height: 48px;
+  background-color: #F5F7FA;
+  border-radius: 12px;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #333333;
+  border: 2px solid transparent;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder {
   color: #888888;
 }
 
-.border-accent {
+.type-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.type-btn {
+  flex: 1;
+  height: 48px;
+  background-color: #F5F7FA;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.type-btn.active {
+  background-color: #E5F9F4;
   border-color: #00C48C;
 }
 
-.shadow-soft {
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+.type-text {
+  font-size: 16px;
+  font-weight: bold;
+  color: #888888;
 }
 
-.shadow-float {
-  box-shadow: 0 8px 30px rgba(0,196,140,0.3);
+.type-btn.active .type-text {
+  color: #00C48C;
+}
+
+.companion-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.companion-btn {
+  flex: 1;
+  height: 64px;
+  background-color: #F5F7FA;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.3s ease;
+}
+
+.companion-btn.active {
+  background-color: #E5F9F4;
+  border-color: #00C48C;
+}
+
+.companion-icon {
+  font-size: 20px;
+}
+
+.companion-text {
+  font-size: 12px;
+  font-weight: bold;
+  color: #888888;
+}
+
+.companion-btn.active .companion-text {
+  color: #00C48C;
+}
+
+.start-btn {
+  width: 100%;
+  height: 56px;
+  background-color: #FFD13B;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255, 209, 59, 0.3);
+  margin-top: 24px;
+}
+
+.start-btn-text {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333333;
 }
 </style>

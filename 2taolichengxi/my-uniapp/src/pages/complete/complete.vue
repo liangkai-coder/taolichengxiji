@@ -2,7 +2,7 @@
 // 空函数占位
 function continueHabit() {
   console.log('continueHabit')
-  uni.redirectTo({
+  uni.switchTab({
     url: '/pages/orchard/orchard'
   })
 }
@@ -16,53 +16,50 @@ function plantNewTree() {
 </script>
 
 <template>
-  <view class="page relative bg-white min-h-screen flex flex-col items-center justify-center p-6">
-    <view class="bg-white w-full p-6 flex flex-col items-center text-center transform scale-100 transition-transform duration-300 relative overflow-hidden" style="border-radius: 2rem; box-shadow: 0 8px 30px rgba(0,196,140,0.3);">
-      <view class="w-28 h-28 rounded-full flex items-center justify-center mb-4 relative mt-2 border-4 border-white z-10" style="background-image: linear-gradient(to bottom right, #FEF3C7, #FEE2E2); box-shadow: 0 0 30px rgba(255,209,59,0.4);">
-        <text class="text-7xl absolute z-10 animate-bounce">🌳</text>
-        <view class="absolute -top-2 -right-2 text-primary w-8 h-8 fill-primary animate-pulse flex items-center justify-center">
+  <view class="page">
+    <view class="card">
+      <view class="tree-icon">
+        <text class="tree-emoji animate-bounce">🌳</text>
+        <view class="star-icon animate-pulse">
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
           </svg>
         </view>
       </view>
-      <text class="text-2xl font-black text-textMain mb-4">专注完成！</text>
-      <view class="w-full py-4 px-4 mb-6 relative overflow-hidden shadow-sm border border-white" style="background-image: linear-gradient(to right, #E5F9F4, #D1FAE5, #FEF3C7); border-radius: 2rem;">
-        <view class="absolute -top-1 -right-1 w-16 h-16 transform -rotate-12 flex items-center justify-center" style="color: rgba(251,191,36,0.2);">
-          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
-          </svg>
+      <text class="title">专注完成！</text>
+      <view class="achievement-card">
+        <view class="achievement-title">
+          <text>🎉</text>
+          <text>21天养成达成！</text>
+          <text>🎉</text>
         </view>
-        <view class="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600 font-black text-2xl mb-2 tracking-wider drop-shadow-sm flex items-center justify-center gap-2">
-          <text>🎉</text> <text>21天养成达成！</text> <text>🎉</text>
-        </view>
-        <text class="text-gray-700 text-xs font-bold">恭喜你，【<text class="text-accent text-sm">语文素养</text>】已开花结果！</text>
+        <text class="achievement-desc">恭喜你，【<text class="habit-name">语文素养</text>】已开花结果！</text>
       </view>
       
-      <view class="w-full bg-white p-2 mb-6 flex justify-between items-center border border-gray-100 gap-2" style="border-radius: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.04);">
-        <view class="flex flex-col items-center flex-1 bg-green-50 rounded-xl py-3 px-1">
-          <text class="text-xs mb-1 font-extrabold" style="font-size: 11px; color: rgba(22,163,74,0.7);">本次获得</text>
-          <text class="text-green-600 font-black text-sm"><text class="text-xl">+1</text> 滴水</text>
+      <view class="stats-card">
+        <view class="stat-item">
+          <text class="stat-label">本次获得</text>
+          <text class="stat-value"><text class="stat-number">+1</text> 滴水</text>
         </view>
-        <view class="flex flex-col items-center flex-1 bg-blue-50 rounded-xl py-3 px-1">
-          <text class="text-xs mb-1 font-extrabold" style="font-size: 11px; color: rgba(59,130,246,0.7);">累计时长</text>
-          <text class="text-blue-600 font-black text-sm"><text class="text-xl">40</text> h</text>
+        <view class="stat-item">
+          <text class="stat-label">累计时长</text>
+          <text class="stat-value"><text class="stat-number">40</text> h</text>
         </view>
-        <view class="flex flex-col items-center flex-1 bg-orange-50 rounded-xl py-3 px-1">
-          <text class="text-xs mb-1 font-extrabold" style="font-size: 11px; color: rgba(249,115,22,0.7);">当前阶段</text>
-          <text class="text-orange-500 font-black text-sm tracking-wide">硕果累累</text>
+        <view class="stat-item">
+          <text class="stat-label">当前阶段</text>
+          <text class="stat-value">硕果累累</text>
         </view>
       </view>
-      
-      <view class="w-full flex flex-col gap-3">
-        <button class="w-full bg-accent text-white py-4 rounded-2xl shadow-md transition transform flex flex-col items-center justify-center" @click="continueHabit">
-          <text class="font-bold" style="font-size: 17px;">继续巩固此习惯</text>
-          <text style="font-size: 10px; color: rgba(255,255,255,0.9); margin-top: 1px;">升级</text>
-        </button>
-        <button class="w-full bg-white border-2 border-accent text-accent py-4 rounded-2xl transition transform flex flex-col items-center justify-center" @click="plantNewTree">
-          <text class="font-bold" style="font-size: 17px;">种下一棵新树</text>
-          <text style="font-size: 10px; color: rgba(0,196,140,0.8); margin-top: 1px; font-weight: 500;">成长加速</text>
-        </button>
+    </view>
+    
+    <view class="button-container">
+      <view class="primary-button" @click="continueHabit">
+        <text class="button-text">继续巩固此习惯</text>
+        <text class="button-subtext">升级</text>
+      </view>
+      <view class="secondary-button" @click="plantNewTree">
+        <text class="button-text secondary">种下一棵新树</text>
+        <text class="button-subtext secondary">成长加速</text>
       </view>
     </view>
   </view>
@@ -71,23 +68,203 @@ function plantNewTree() {
 <style>
 .page {
   min-height: 100vh;
-  background-color: #F5F7FA;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom, #e0f7fa, #ffffff);
 }
 
-.text-textMain {
+.card {
+  width: 100%;
+  background: #fff;
+  border-radius: 30rpx;
+  padding: 40rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tree-icon {
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  background-image: linear-gradient(to bottom right, #FEF3C7, #FEE2E2);
+  box-shadow: 0 0 30px rgba(255,209,59,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+  position: relative;
+  border: 4rpx solid #fff;
+}
+
+.tree-emoji {
+  font-size: 140rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.star-icon {
+  position: absolute;
+  top: -20rpx;
+  right: -20rpx;
+  width: 80rpx;
+  height: 80rpx;
+  color: #FFD13B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
   color: #333333;
+  margin-bottom: 40rpx;
 }
 
-.text-accent {
+.achievement-card {
+  width: 100%;
+  padding: 40rpx;
+  background-image: linear-gradient(to right, #E5F9F4, #D1FAE5, #FEF3C7);
+  border-radius: 20rpx;
+  margin-bottom: 40rpx;
+  position: relative;
+  overflow: hidden;
+  border: 1rpx solid #fff;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.achievement-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  color: #059669;
+}
+
+.achievement-desc {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #777777;
+}
+
+.habit-name {
+  color: #00C48C;
+  font-size: 28rpx;
+}
+
+.stats-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 4rpx 15rpx rgba(0,0,0,0.04);
+  border: 1rpx solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 10rpx;
+  background: #f9fafb;
+  border-radius: 15rpx;
+  margin: 0 5rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  color: rgba(22,163,74,0.7);
+}
+
+.stat-value {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #059669;
+}
+
+.stat-number {
+  font-size: 36rpx;
+}
+
+.button-container {
+  width: 90%;
+  margin-top: 60rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.primary-button {
+  width: 100%;
+  height: 90rpx;
+  border-radius: 45rpx;
+  background: #00C48C;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5rpx 15rpx rgba(0,196,140,0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.primary-button:active {
+  transform: scale(0.98);
+}
+
+.secondary-button {
+  width: 100%;
+  height: 90rpx;
+  border-radius: 45rpx;
+  background: #fff;
+  color: #00C48C;
+  border: 2rpx solid #00C48C;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.secondary-button:active {
+  transform: scale(0.98);
+}
+
+.button-text {
+  font-size: 34rpx;
+  font-weight: bold;
+  margin-bottom: 5rpx;
+}
+
+.button-text.secondary {
   color: #00C48C;
 }
 
-.bg-accent {
-  background-color: #00C48C;
+.button-subtext {
+  font-size: 20rpx;
+  color: rgba(255,255,255,0.9);
 }
 
-.bg-primary {
-  background-color: #FFD13B;
+.button-subtext.secondary {
+  color: rgba(0,196,140,0.8);
+  font-weight: 500;
 }
 
 .animate-bounce {

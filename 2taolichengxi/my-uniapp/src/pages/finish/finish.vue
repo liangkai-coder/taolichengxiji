@@ -41,9 +41,9 @@ const goToOrchard = () => {
   })
 }
 
-// 种新树：这里用 redirectTo，直接把当前结算页替换成果园页面
+// 种新树：这里用 switchTab 跳转到 tabBar 页面
 const focusAgain = () => {
-  uni.redirectTo({
+  uni.switchTab({
     url: '/pages/orchard/orchard'
   })
 }

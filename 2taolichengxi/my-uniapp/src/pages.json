@@ -57,7 +57,14 @@
         "navigationStyle": "custom"
       }
     },
-   {
+    {
+      "path": "pages/complete/complete",
+      "style": {
+        "navigationBarTitleText": "专注完成",
+        "navigationStyle": "custom"
+      }
+    },
+    {
       "path": "pages/finish/finish",
       "style": {
         "navigationStyle": "custom"
@@ -76,20 +83,14 @@
     "list": [
       {
         "pagePath": "pages/orchard/orchard",
-        "iconPath": "static/tabbar/orchard.png",
-        "selectedIconPath": "static/tabbar/orchard-active.png",
         "text": "果园"
       },
       {
         "pagePath": "pages/statistics/statistics",
-        "iconPath": "static/tabbar/statistics.png",
-        "selectedIconPath": "static/tabbar/statistics-active.png",
         "text": "统计"
       },
       {
         "pagePath": "pages/profile/profile",
-        "iconPath": "static/tabbar/profile.png",
-        "selectedIconPath": "static/tabbar/profile-active.png",
         "text": "我的"
       }
     ]

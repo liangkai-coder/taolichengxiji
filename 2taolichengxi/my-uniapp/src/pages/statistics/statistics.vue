@@ -14,7 +14,7 @@ function navigateTo(tab) {
 </script>
 
 <template>
-  <view class="page pb-32">
+  <view class="page pb-20">
     <view class="pt-12 pb-4 px-5 flex justify-between items-center bg-white sticky top-0 z-20" style="box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
       <view class="w-16"></view>
       <text class="font-bold text-lg text-textMain tracking-wide">数据分析</text>
@@ -121,37 +121,7 @@ function navigateTo(tab) {
       </button>
     </view>
 
-    <view class="absolute bottom-0 w-full bg-white border-t border-gray-100 px-6 py-4 flex justify-between items-center z-30 pb-8">
-      <view class="flex flex-col items-center text-gray-300" @click="navigateTo('orchard')">
-        <view class="w-6 h-6 mb-1 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
-        </view>
-        <text class="font-bold" style="font-size: 10px;">果园</text>
-      </view>
-      <view class="flex flex-col items-center text-accent" @click="navigateTo('statistics')">
-        <view class="w-6 h-6 mb-1 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="20" x2="18" y2="10"/>
-            <line x1="12" y1="20" x2="12" y2="4"/>
-            <line x1="6" y1="20" x2="6" y2="14"/>
-            <line x1="2" y1="20" x2="22" y2="20"/>
-          </svg>
-        </view>
-        <text class="font-bold" style="font-size: 10px;">统计</text>
-      </view>
-      <view class="flex flex-col items-center text-gray-300" @click="navigateTo('profile')">
-        <view class="w-6 h-6 mb-1 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-        </view>
-        <text class="font-bold" style="font-size: 10px;">我的</text>
-      </view>
-    </view>
+
   </view>
 </template>
 

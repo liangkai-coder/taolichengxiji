@@ -2,13 +2,9 @@ import { defineConfig } from 'unocss'
 import { presetWeapp } from 'unocss-preset-weapp'
 
 export default defineConfig({
-  // 设置为 build 模式可以禁用开发模式下的一些特殊规则（如 ?）
-  envMode: 'build',
   presets: [
     presetWeapp({
       whRpx: false,
-      disabled: false,
-      dynamicImport: true,
     }),
   ],
   theme: {
@@ -26,6 +22,5 @@ export default defineConfig({
   shortcuts: {
     'flex-center': 'flex justify-center items-center',
     'flex-col-center': 'flex flex-col justify-center items-center',
-  },
-  preflights: false
+  }
 })

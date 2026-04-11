@@ -1,67 +1,173 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5_创建习惯</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>tailwind.config={theme:{extend:{colors:{primary:'#FFD13B',accent:'#00C48C',accentLight:'#E5F9F4',bg:'#F5F7FA',textMain:'#333333',textSub:'#888888'}}}}</script>
-    <style>body{background:#e2e8f0;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;font-family:sans-serif} #app-container{width:375px;height:812px;background:#F5F7FA;position:relative;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);border-radius:40px;border:8px solid #1a202c} .page{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;background:#F5F7FA} ::-webkit-scrollbar{display:none}</style>
-</head>
-<body>
-<div id="app-container">
-    <div class="page pb-10">
+ <!-- ================= 视图 5：创建/编辑习惯 ================= -->
+    <div id="view-create-habit" class="page bg-bg pb-10">
         <div class="pt-12 pb-4 px-5 flex justify-between items-center bg-white sticky top-0 z-20 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
-            <button class="p-2 bg-bg rounded-full text-textMain"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-            <h2 class="font-bold text-lg text-textMain tracking-wide">创建习惯</h2>
-            <button class="bg-accent text-white px-4 py-1.5 rounded-full font-bold text-sm shadow-sm">保存</button>
+            <button onclick="switchView('orchard')" class="p-2 bg-bg rounded-full text-textMain transition active:scale-90"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+            <h2 class="font-bold text-lg text-textMain tracking-wide" id="create-habit-title">创建习惯</h2>
+            <button onclick="saveNewHabit()" class="bg-accent text-white px-4 py-1.5 rounded-full font-bold text-sm shadow-sm transition hover:bg-green-500 active:scale-95">保存</button>
         </div>
 
         <div class="p-5 flex flex-col gap-4">
+            
             <div class="bg-white rounded-3xl p-5 shadow-sm">
-                <div class="flex justify-between items-center mb-3"><label class="text-sm font-bold text-textMain">习惯标题</label><span class="text-[10px] text-gray-400">1-20字符</span></div>
-                <input type="text" placeholder="比如：语文素养" class="w-full bg-bg rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 transition border border-transparent text-textMain">
+                <div class="flex justify-between items-center mb-3">
+                    <label class="text-sm font-bold text-textMain">习惯标题</label>
+                    <span class="text-[10px] text-gray-400">1-20字符</span>
+                </div>
+                <input type="text" id="create-habit-name-input" placeholder="比如：语文素养" class="w-full bg-bg rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 transition border border-transparent focus:border-accent/30 text-textMain">
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 shadow-sm">
+                <div class="flex justify-between items-center mb-3">
+                    <label class="text-sm font-bold text-textMain">备注（可选）</label>
+                </div>
+                <textarea rows="2" placeholder="记录习惯的细节，如'每天背诵课文、默写生字'" class="w-full bg-bg rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 transition border border-transparent focus:border-accent/30 text-textMain resize-none"></textarea>
             </div>
 
             <div class="bg-white rounded-3xl p-5 shadow-sm">
                 <label class="block text-sm font-bold text-textMain mb-3">与谁同行？</label>
-                <div class="flex gap-3 mb-4"><button class="flex-1 py-2.5 bg-accentLight text-accent font-bold rounded-xl border-2 border-accent flex justify-center items-center gap-2">🌳 树</button><button class="flex-1 py-2.5 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex justify-center items-center gap-2">🐰 宠</button></div>
-                <div class="flex gap-2"><button class="flex-1 py-2 bg-accentLight text-accent font-bold rounded-xl border-2 border-accent flex flex-col items-center justify-center gap-1 text-xs"><span class="text-xl">🍑</span> 桃树</button><button class="flex-1 py-2 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-1 text-xs"><span class="text-xl">🍐</span> 李树</button><button class="flex-1 py-2 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-1 text-xs"><span class="text-xl">🍎</span> 苹果树</button></div>
+                <div class="flex gap-3 mb-4">
+                    <button id="create-type-tree-btn" onclick="switchCreateCompanionType('tree')" class="flex-1 py-2.5 bg-accentLight text-accent font-bold rounded-xl border-2 border-accent transition-all flex justify-center items-center gap-2">🌳 树</button>
+                    <button id="create-type-pet-btn" onclick="switchCreateCompanionType('pet')" class="flex-1 py-2.5 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent transition-all flex justify-center items-center gap-2">🐰 宠</button>
+                </div>
+                <div id="create-options-tree" class="flex gap-2 transition-all">
+                    <button id="create-btn-peach" onclick="selectCreateCompanionOption(this, 'create-options-tree', 'peach')" class="create-companion-opt flex-1 py-2 bg-accentLight text-accent font-bold rounded-xl border-2 border-accent flex flex-col items-center justify-center gap-1 text-xs transition-all"><span class="text-xl">🍑</span> 桃树</button>
+                    <button id="create-btn-plum" onclick="selectCreateCompanionOption(this, 'create-options-tree', 'plum')" class="create-companion-opt flex-1 py-2 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-1 text-xs transition-all"><span class="text-xl">🍐</span> 李树</button>
+                    <button id="create-btn-apple" onclick="selectCreateCompanionOption(this, 'create-options-tree', 'apple')" class="create-companion-opt flex-1 py-2 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-1 text-xs transition-all"><span class="text-xl">🍎</span> 苹果树</button>
+                </div>
+                <div id="create-options-pet" class="hidden flex gap-2 transition-all">
+                    <button id="create-btn-dog" onclick="selectCreateCompanionOption(this, 'create-options-pet', 'dog')" class="create-companion-opt flex-1 py-2 bg-accentLight text-accent font-bold rounded-xl border-2 border-accent flex flex-col items-center justify-center gap-1 text-xs transition-all"><span class="text-xl">🐶</span> 狗</button>
+                    <button id="create-btn-rabbit" onclick="selectCreateCompanionOption(this, 'create-options-pet', 'rabbit')" class="create-companion-opt flex-1 py-2 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-1 text-xs transition-all"><span class="text-xl">🐰</span> 兔</button>
+                    <button id="create-btn-parrot" onclick="selectCreateCompanionOption(this, 'create-options-pet', 'parrot')" class="create-companion-opt flex-1 py-2 bg-bg text-textSub font-bold rounded-xl border-2 border-transparent flex flex-col items-center justify-center gap-1 text-xs transition-all"><span class="text-xl">🦜</span> 鹦鹉</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 shadow-sm">
+                <label class="block text-sm font-bold text-textMain mb-4">养成预览</label>
+                <div class="flex items-center justify-center gap-8">
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 bg-[#F8F5EE] rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-gray-50" id="create-preview-start-emoji">🌰</div>
+                        <span class="text-xs text-textSub mt-2 font-bold" id="create-preview-start-label">小苗</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center -mt-5">
+                        <i data-lucide="arrow-right" class="text-accent w-5 h-5 animate-pulse mb-1"></i>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 bg-accentLight/60 rounded-2xl flex items-center justify-center text-4xl shadow-[0_0_20px_rgba(0,196,140,0.2)] border border-accent/20 relative" id="create-preview-end-emoji">🌳</div>
+                        <span class="text-xs text-accent mt-2 font-bold" id="create-preview-end-label">大树</span>
+                    </div>
+                </div>
+                <p class="text-center text-[10px] text-gray-400 mt-4 font-medium" id="create-preview-desc">坚持21天，它就会长成这样</p>
             </div>
 
             <div class="bg-white rounded-3xl p-5 shadow-sm">
                 <label class="block text-sm font-bold text-textMain mb-3">习惯类型</label>
                 <div class="flex gap-3">
-                    <button class="flex-1 bg-accentLight border-2 border-accent rounded-2xl p-3 flex items-start gap-2 text-left"><i data-lucide="book-open" class="text-accent w-5 h-5 mt-0.5"></i><div><div class="font-bold text-accent text-sm mb-0.5">专注型</div><div class="text-[10px] text-accent/70 leading-tight">需要设定时长<br>专注计时</div></div></button>
-                    <button class="flex-1 bg-white border-2 border-gray-100 rounded-2xl p-3 flex items-start gap-2 text-left opacity-60"><i data-lucide="zap" class="text-gray-400 w-5 h-5 mt-0.5"></i><div><div class="font-bold text-textMain text-sm mb-0.5">即时型</div><div class="text-[10px] text-textSub leading-tight">一键打卡<br>设定每日次数</div></div></button>
+                    <button id="habit-type-focus" onclick="toggleHabitType('focus')" class="flex-1 bg-accentLight border-2 border-accent rounded-2xl p-3 flex items-start gap-2 text-left transition active:scale-95">
+                        <i data-lucide="book-open" class="text-accent w-5 h-5 shrink-0 mt-0.5 type-icon"></i>
+                        <div><div class="font-bold text-accent text-sm mb-0.5 type-title">专注型</div><div class="text-[10px] text-accent/70 leading-tight type-desc">需要设定时长<br>专注计时</div></div>
+                    </button>
+                    <button id="habit-type-instant" onclick="toggleHabitType('instant')" class="flex-1 bg-white border-2 border-gray-100 rounded-2xl p-3 flex items-start gap-2 text-left transition opacity-60 active:scale-95 hover:bg-gray-50">
+                        <i data-lucide="zap" class="text-orange-400 w-5 h-5 shrink-0 mt-0.5 type-icon grayscale"></i>
+                        <div><div class="font-bold text-textMain text-sm mb-0.5 type-title">即时型</div><div class="text-[10px] text-textSub leading-tight type-desc">一键打卡<br>设定每日次数</div></div>
+                    </button>
                 </div>
             </div>
 
-            <div class="bg-white rounded-3xl p-2 shadow-sm flex flex-col mb-6">
-                <div class="flex flex-col border-b border-gray-50">
-                    <div class="p-4 flex justify-between items-center"><span class="font-bold text-textMain text-sm">专注时长</span><div class="flex items-center text-accent text-sm font-bold bg-accentLight/50 px-3 py-1.5 rounded-xl border border-accent/20"><input type="number" value="25" class="w-10 bg-transparent text-right outline-none font-black text-accent pr-1"><span>分钟</span><i data-lucide="edit-2" class="w-3 h-3 ml-1 opacity-50"></i></div></div>
+            <div class="bg-white rounded-3xl p-2 shadow-sm flex flex-col mb-6 transition-all" id="dynamic-settings-container">
+                
+                <!-- ====== 专注型特有设置 ====== -->
+                <div id="settings-focus" class="flex flex-col border-b border-gray-50 transition-all duration-300">
+                    <div class="p-4 flex justify-between items-center">
+                        <span class="font-bold text-textMain text-sm">专注时长</span>
+                        <div class="flex items-center text-accent text-sm font-bold bg-accentLight/50 px-3 py-1.5 rounded-xl border border-accent/20">
+                            <input type="number" id="focus-duration" min="1" max="60" value="25" class="w-10 bg-transparent text-right outline-none font-black text-accent pr-1">
+                            <span>分钟</span>
+                            <i data-lucide="edit-2" class="w-3 h-3 ml-1 opacity-50"></i>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- ====== 共享：执行频次 & 打卡模式 ====== -->
                 <div class="p-4 flex flex-col border-b border-gray-50">
                     <span class="font-bold text-textMain text-sm mb-4">执行频次</span>
+                    
+                    <!-- 频次选择 -->
                     <div class="flex flex-col gap-3 mb-5">
-                        <label class="flex flex-col gap-3 p-3.5 rounded-2xl border-2 border-accent bg-accentLight">
-                            <div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full border-4 border-accent bg-white"></div><span class="font-bold text-accent text-sm">按周期执行</span></div>
-                            <div class="flex items-center text-sm text-textMain ml-6 gap-2"><span class="font-bold">每</span><div class="bg-white px-2 py-1.5 rounded-xl flex items-center border border-accent/20 shadow-sm"><select class="bg-transparent font-bold text-accent outline-none appearance-none pr-1"><option>天</option></select><i data-lucide="chevron-down" class="w-3 h-3 text-accent/50"></i></div><span class="font-bold">执行</span><div class="bg-white px-2 py-1.5 rounded-xl flex items-center border border-accent/20 shadow-sm"><select class="bg-transparent font-bold text-accent outline-none appearance-none pr-1"><option>1</option></select><i data-lucide="chevron-down" class="w-3 h-3 text-accent/50"></i></div><span class="font-bold">次</span></div>
+                        <!-- 按周期执行 -->
+                        <label class="flex flex-col gap-3 p-3.5 rounded-2xl border-2 border-accent bg-accentLight transition-all cursor-pointer" id="freq-cycle-label" onclick="selectFreqType('cycle')">
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded-full border-4 border-accent bg-white flex-shrink-0" id="freq-cycle-radio"></div>
+                                <span class="font-bold text-accent text-sm" id="freq-cycle-text">按周期执行</span>
+                            </div>
+                            <div class="flex items-center text-sm text-textMain ml-6 gap-2 transition-opacity" id="freq-cycle-content">
+                                <span class="font-bold">每</span>
+                                <div class="bg-white px-2 py-1.5 rounded-xl flex items-center border border-accent/20 shadow-sm">
+                                    <select class="bg-transparent outline-none font-bold text-accent appearance-none pr-1"><option>天</option><option>周</option><option>月</option></select>
+                                    <i data-lucide="chevron-down" class="w-3 h-3 text-accent/50"></i>
+                                </div>
+                                <span class="font-bold">执行</span>
+                                <div class="bg-white px-2 py-1.5 rounded-xl flex items-center border border-accent/20 shadow-sm">
+                                    <select class="bg-transparent outline-none font-bold text-accent appearance-none pr-1"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+                                    <i data-lucide="chevron-down" class="w-3 h-3 text-accent/50"></i>
+                                </div>
+                                <span class="font-bold">次</span>
+                            </div>
                         </label>
-                        <label class="flex flex-col gap-3 p-3.5 rounded-2xl border-2 border-gray-100 bg-white">
-                            <div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full border-2 border-gray-300 bg-white"></div><span class="font-bold text-textMain text-sm">按间隔执行</span></div>
+
+                        <!-- 按间隔执行 -->
+                        <label class="flex flex-col gap-3 p-3.5 rounded-2xl border-2 border-gray-100 bg-white transition-all cursor-pointer hover:bg-gray-50" id="freq-interval-label" onclick="selectFreqType('interval')">
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded-full border-2 border-gray-300 bg-white flex-shrink-0" id="freq-interval-radio"></div>
+                                <span class="font-bold text-textMain text-sm" id="freq-interval-text">按间隔执行</span>
+                            </div>
+                            <div class="flex items-center text-sm text-textMain ml-6 gap-2 opacity-40 pointer-events-none transition-opacity" id="freq-interval-content">
+                                <span class="font-bold">每隔</span>
+                                <div class="bg-gray-50 px-2 py-1.5 rounded-xl flex items-center border border-gray-200 w-14 justify-center shadow-inner">
+                                    <input type="number" value="2" min="1" class="w-full bg-transparent outline-none text-center font-bold text-textMain">
+                                </div>
+                                <span class="font-bold">天执行</span>
+                                <div class="bg-gray-50 px-2 py-1.5 rounded-xl flex items-center border border-gray-200 shadow-sm">
+                                    <select class="bg-transparent outline-none font-bold text-textMain appearance-none pr-1"><option>1</option><option>2</option><option>3</option></select>
+                                    <i data-lucide="chevron-down" class="w-3 h-3 text-gray-400"></i>
+                                </div>
+                                <span class="font-bold">次</span>
+                            </div>
                         </label>
                     </div>
+
+                    <!-- 打卡模式 -->
                     <span class="font-bold text-textMain text-sm mb-3">打卡模式</span>
                     <div class="flex flex-col gap-3">
-                        <button class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-accent bg-accentLight text-left"><div class="flex flex-col gap-0.5"><span class="font-bold text-accent text-sm">宽松模式</span><span class="text-[10px] text-accent/70">每日任意时间完成即可</span></div><div class="w-4 h-4 rounded-full border-4 border-accent bg-white"></div></button>
-                        <button class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-gray-100 bg-white text-left"><div class="flex flex-col gap-0.5"><span class="font-bold text-textMain text-sm">严格模式</span><span class="text-[10px] text-textSub">需在设定的固定时间点完成</span></div><div class="w-4 h-4 rounded-full border-2 border-gray-300 bg-white"></div></button>
+                        <button onclick="setCheckinMode(this, 'loose')" class="checkin-mode-btn flex items-center justify-between p-3.5 rounded-2xl border-2 border-accent bg-accentLight transition-all text-left">
+                            <div class="flex flex-col gap-0.5">
+                                <span class="font-bold text-accent text-sm mode-title">宽松模式</span>
+                                <span class="text-[10px] text-accent/70 mode-desc">每日任意时间完成即可</span>
+                            </div>
+                            <div class="w-4 h-4 rounded-full border-4 border-accent bg-white flex-shrink-0 mode-radio"></div>
+                        </button>
+                        <button onclick="setCheckinMode(this, 'strict')" class="checkin-mode-btn flex items-center justify-between p-3.5 rounded-2xl border-2 border-gray-100 bg-white transition-all text-left hover:bg-gray-50">
+                            <div class="flex flex-col gap-0.5">
+                                <span class="font-bold text-textMain text-sm mode-title">严格模式</span>
+                                <span class="text-[10px] text-textSub mode-desc">需在设定的固定时间点内完成</span>
+                            </div>
+                            <div class="w-4 h-4 rounded-full border-2 border-gray-300 bg-white flex-shrink-0 mode-radio"></div>
+                        </button>
                     </div>
                 </div>
+
+                <div class="p-4 flex flex-col">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="font-bold text-textMain text-sm">设置提醒</span>
+                        <button onclick="promptAddTime()" class="w-16 h-7 rounded-full bg-orange-50 text-orange-500 text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition">
+                            <i data-lucide="plus" class="w-3 h-3"></i> 添加
+                        </button>
+                    </div>
+                    <div id="time-tags-container" class="flex flex-wrap gap-2">
+                        <div class="flex items-center gap-1 px-3 py-1.5 bg-gray-100 rounded-lg text-xs font-bold text-textMain">08:30 <i data-lucide="x" class="w-3 h-3 text-gray-400 cursor-pointer hover:text-red-500 transition" onclick="this.parentElement.remove()"></i></div>
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-2">支持添加多个24小时制时间提醒</p>
+                </div>
             </div>
+            
         </div>
     </div>
-</div>
-<script>lucide.createIcons();</script>
-</body>
-</html>

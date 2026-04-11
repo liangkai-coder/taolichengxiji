@@ -18,7 +18,7 @@ function navigateTo(tab) {
 </script>
 
 <template>
-  <view class="page pb-32">
+  <view class="page pb-20">
     <view class="bg-white pt-14 pb-6 px-6 shadow-sm relative overflow-hidden shrink-0" style="border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;">
       <view class="absolute top-0 right-0 w-40 h-40 rounded-full blur-2xl transform translate-x-10 -translate-y-10" style="background-color: rgba(0,196,140,0.1);"></view>
       <view class="flex justify-between items-start mb-6 pt-4">
@@ -129,37 +129,7 @@ function navigateTo(tab) {
       </view>
     </view>
 
-    <view class="absolute bottom-0 w-full bg-white border-t border-gray-100 px-6 py-4 flex justify-between items-center z-30 pb-8">
-      <view class="flex flex-col items-center text-gray-300" @click="navigateTo('orchard')">
-        <view class="w-6 h-6 mb-1 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
-        </view>
-        <text class="font-bold" style="font-size: 10px;">果园</text>
-      </view>
-      <view class="flex flex-col items-center text-gray-300" @click="navigateTo('statistics')">
-        <view class="w-6 h-6 mb-1 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="20" x2="18" y2="10"/>
-            <line x1="12" y1="20" x2="12" y2="4"/>
-            <line x1="6" y1="20" x2="6" y2="14"/>
-            <line x1="2" y1="20" x2="22" y2="20"/>
-          </svg>
-        </view>
-        <text class="font-bold" style="font-size: 10px;">统计</text>
-      </view>
-      <view class="flex flex-col items-center text-accent" @click="navigateTo('profile')">
-        <view class="w-6 h-6 mb-1 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-        </view>
-        <text class="font-bold" style="font-size: 10px;">我的</text>
-      </view>
-    </view>
+
   </view>
 </template>
 

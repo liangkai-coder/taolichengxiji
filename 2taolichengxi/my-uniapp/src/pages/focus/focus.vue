@@ -1,7 +1,42 @@
 <script setup>
-// 空函数占位
+import { ref } from 'vue'
+
+const timeRemaining = ref('25:00')
+const isRunning = ref(false)
+const isPlayingNoise = ref(false)
+
+// 创建音频实例
+const audioCtx = uni.createInnerAudioContext()
+audioCtx.loop = true
+// 设置白噪音测试链接
+// 注意：请确保此链接有效，或替换为本地音频文件路径
+// 例如：/static/audio/rain.mp3（需在对应目录放置音频文件）
+audioCtx.src = 'https://web-ext-storage.dcloud.net.cn/uni-app/ForElise.mp3'
+
+// 监听播放状态
+audioCtx.onPlay(() => {
+  isPlayingNoise.value = true
+  console.log('白噪音开始播放')
+})
+
+audioCtx.onPause(() => {
+  isPlayingNoise.value = false
+  console.log('白噪音暂停播放')
+})
+
+audioCtx.onError((res) => {
+  console.error('音频播放失败', res.errMsg)
+  isPlayingNoise.value = false
+  uni.showToast({
+    title: '音频加载失败',
+    icon: 'none'
+  })
+})
+
 function goBack() {
   console.log('goBack')
+  // 页面跳转前销毁音频实例
+  audioCtx.destroy()
   uni.navigateBack()
 }
 
@@ -11,168 +46,352 @@ function showMore() {
 
 function selectWhiteNoise() {
   console.log('selectWhiteNoise')
+  toggleWhiteNoise()
 }
 
-const finishFocus = () => {
+function toggleWhiteNoise() {
+  if (isPlayingNoise.value) {
+    audioCtx.pause()
+  } else {
+    audioCtx.play()
+  }
+}
+
+function startFocus() {
+  console.log('startFocus')
+  // 页面跳转前销毁音频实例
+  audioCtx.destroy()
   uni.redirectTo({
-    url: '/pages/finish/finish'
+    url: '/pages/complete/complete'
   })
 }
 </script>
 
 <template>
-  <view class="page relative bg-white min-h-screen">
-    <view class="pt-12 pb-4 px-5 flex justify-between items-center z-10">
-      <button class="p-2 bg-bg rounded-full text-textMain transition" @click="goBack">
-        <view class="w-6 h-6 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m15 18-6-6 6-6"/>
-          </svg>
-        </view>
-      </button>
-      <text class="font-bold text-lg text-textMain">语文素养</text>
-      <button class="p-2 text-textSub transition" @click="showMore">
-        <view class="w-6 h-6 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="1"/>
-            <circle cx="19" cy="12" r="1"/>
-            <circle cx="5" cy="12" r="1"/>
-          </svg>
-        </view>
-      </button>
+  <view class="page">
+    <!-- 顶部导航栏 -->
+    <view class="nav-bar">
+      <view class="nav-back" @tap="goBack">
+        <text class="nav-icon">‹</text>
+      </view>
+      <text class="nav-title">我的新习惯</text>
+      <view class="nav-more" @tap="showMore">
+        <text class="nav-dots">···</text>
+      </view>
     </view>
-    
-    <view class="flex-1 flex flex-col items-center pt-10 px-6">
-      <view class="relative w-64 h-64 flex items-center justify-center mb-10">
-        <svg class="absolute w-full h-full transform -rotate-90 z-20 pointer-events-none" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="45" fill="none" stroke="#F5F7FA" stroke-width="6"></circle>
-          <circle cx="50" cy="50" r="45" fill="none" stroke="#00C48C" stroke-width="6" stroke-dasharray="283" stroke-dashoffset="50" stroke-linecap="round"></circle>
-        </svg>
-        
-        <view class="rounded-full overflow-hidden relative z-10 focus-breathing" style="width: 85%; height: 85%; background-color: rgba(229, 249, 244, 0.2);">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" class="w-full h-full">
-            <circle cx="150" cy="150" r="148" fill="#e0f2fe"/>
-            <path d="M0 220 Q150 180 300 220 L300 300 L0 300 Z" fill="#86efac"/>
-            <g transform="translate(150, 220)">
-              <path d="M-20 0 L-15 -80 Q-10 -120 0 -140 Q10 -120 15 -80 L20 0 Z" fill="#92400e"/>
-              <g fill="#16a34a">
-                <circle cx="0" cy="-140" r="60"/>
-                <circle cx="-40" cy="-120" r="45"/>
-                <circle cx="40" cy="-120" r="45"/>
-                <circle cx="-20" cy="-170" r="40"/>
-                <circle cx="20" cy="-170" r="40"/>
-              </g>
-              <g fill="#fbcfe8">
-                <circle cx="-30" cy="-130" r="12"/>
-                <circle cx="20" cy="-150" r="10"/>
-                <circle cx="0" cy="-160" r="11"/>
-                <circle cx="40" cy="-120" r="9"/>
-                <circle cx="-10" cy="-110" r="10"/>
-              </g>
-            </g>
-          </svg>
-        </view>
-        
-        <view class="absolute -bottom-4 bg-white border border-gray-100 shadow-sm px-4 py-2 rounded-full text-sm font-bold text-accent flex items-center gap-1 z-30">
-          <view class="w-4 h-4 flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 20h10"/>
-              <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
-              <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
-              <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+
+    <!-- 主要内容区域 -->
+    <view class="content">
+      <!-- 圆形插图区域 -->
+      <view class="illustration-container">
+        <view class="illustration-circle">
+          <view class="illustration-inner">
+            <!-- 桃树SVG -->
+            <svg class="tree-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- 背景圆 -->
+              <circle cx="100" cy="100" r="95" fill="#E8F5E8"/>
+              <!-- 地面 -->
+              <ellipse cx="100" cy="160" rx="80" ry="25" fill="#90EE90"/>
+              <!-- 树干 -->
+              <rect x="92" y="100" width="16" height="50" fill="#8B4513" rx="3"/>
+              <!-- 树冠 -->
+              <circle cx="100" cy="80" r="35" fill="#4CAF50"/>
+              <circle cx="75" cy="70" r="25" fill="#4CAF50"/>
+              <circle cx="125" cy="70" r="25" fill="#4CAF50"/>
+              <circle cx="85" cy="50" r="20" fill="#4CAF50"/>
+              <circle cx="115" cy="50" r="20" fill="#4CAF50"/>
+              <circle cx="100" cy="40" r="22" fill="#4CAF50"/>
+              <!-- 桃花 -->
+              <circle cx="85" cy="65" r="6" fill="#FFB6C1"/>
+              <circle cx="115" cy="65" r="6" fill="#FFB6C1"/>
+              <circle cx="100" cy="55" r="6" fill="#FFB6C1"/>
+              <circle cx="90" cy="80" r="5" fill="#FFB6C1"/>
+              <circle cx="110" cy="80" r="5" fill="#FFB6C1"/>
+              <circle cx="100" cy="70" r="5" fill="#FFB6C1"/>
+              <!-- 草地装饰 -->
+              <ellipse cx="60" cy="155" rx="8" ry="4" fill="#7CB342"/>
+              <ellipse cx="140" cy="155" rx="8" ry="4" fill="#7CB342"/>
             </svg>
           </view>
-          <text>成长中...</text>
+        </view>
+
+        <!-- 成长中标签 -->
+        <view class="status-badge">
+          <text class="status-icon">🌱</text>
+          <text class="status-text">成长中...</text>
         </view>
       </view>
-      
-      <text class="text-6xl font-black text-textMain tracking-tighter mb-2">24:59</text>
-      
-      <view class="text-textSub font-medium bg-bg px-4 py-1 rounded-full text-sm mb-10">
-        <text>今日任务：</text>
-        <text>完成第一单元复习</text>
-      </view>
-      
-      <button class="w-full bg-white border shadow-sm rounded-full p-2 pr-4 flex items-center justify-between mb-6 group" @click="selectWhiteNoise" style="border-color: rgba(229, 231, 235, 0.8);">
-        <view class="flex items-center gap-3">
-          <view class="w-10 h-10 rounded-full bg-accentLight text-accent flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18V5l12-2v13"/>
-              <circle cx="6" cy="18" r="3"/>
-              <circle cx="18" cy="16" r="3"/>
-            </svg>
-          </view>
-          <text class="text-textMain font-bold text-sm tracking-wide">白噪音：森林晨曦</text>
+
+      <!-- 计时器 -->
+      <view class="timer-section">
+        <text class="timer-display">25:00</text>
+        <view class="task-info">
+          <text class="task-label">今日任务：</text>
+          <text class="task-name">我的新习惯 日常打卡</text>
         </view>
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m9 18 6-6-6-6"/>
-        </svg>
-      </button>
-      
-      <view class="flex w-full mt-auto mb-8">
-        <button class="w-full bg-primary text-textMain font-bold py-4 rounded-2xl shadow-md transition text-lg" @click="finishFocus">
-          <text>提前完成</text>
-        </button>
+      </view>
+
+      <!-- 白噪音选择 -->
+      <view class="white-noise-section" :class="{ 'active': isPlayingNoise }" @tap="selectWhiteNoise">
+        <view class="noise-icon" :class="{ 'active': isPlayingNoise }">
+          <text class="music-icon" :class="{ 'active': isPlayingNoise }">♪</text>
+        </view>
+        <view class="noise-info">
+          <text class="noise-label" :class="{ 'active': isPlayingNoise }">白噪音：森林晨曦</text>
+        </view>
+        <text class="noise-arrow" :class="{ 'active': isPlayingNoise }">›</text>
+      </view>
+
+      <!-- 开始专注按钮 -->
+      <view class="action-section">
+        <view class="start-btn" @tap="startFocus">
+          <text class="start-btn-text">开始专注</text>
+        </view>
       </view>
     </view>
   </view>
 </template>
 
-<style>
+<style scoped>
 .page {
   min-height: 100vh;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
 }
 
-.focus-breathing {
-  animation: pulse-soft 4s infinite ease-in-out;
+/* 顶部导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  padding-top: 44px;
+  background-color: #FFFFFF;
 }
 
-@keyframes pulse-soft {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
+.nav-back {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.bg-accentLight {
-  background-color: #E5F9F4;
+.nav-icon {
+  font-size: 28px;
+  color: #333333;
+  font-weight: 300;
 }
 
-.bg-bg {
-  background-color: #F5F7FA;
-}
-
-.bg-primary {
-  background-color: #FFD13B;
-}
-
-.text-accent {
-  color: #00C48C;
-}
-
-.text-textMain {
+.nav-title {
+  font-size: 17px;
+  font-weight: 600;
   color: #333333;
 }
 
-.text-textSub {
+.nav-more {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-dots {
+  font-size: 20px;
+  color: #333333;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* 主要内容 */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 24px 40px;
+}
+
+/* 插图区域 */
+.illustration-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.illustration-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00C48C 0%, #00A884 100%);
+  padding: 8px;
+  box-shadow: 0 8px 32px rgba(0, 196, 140, 0.3);
+}
+
+.illustration-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tree-svg {
+  width: 180px;
+  height: 180px;
+}
+
+/* 成长中标签 */
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #FFFFFF;
+  border: 1px solid #E8F5E8;
+  border-radius: 16px;
+  padding: 6px 12px;
+  margin-top: -16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.status-icon {
+  font-size: 14px;
+}
+
+.status-text {
+  font-size: 13px;
+  color: #00C48C;
+  font-weight: 500;
+}
+
+/* 计时器区域 */
+.timer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.timer-display {
+  font-size: 56px;
+  font-weight: 700;
+  color: #333333;
+  letter-spacing: -2px;
+  margin-bottom: 12px;
+}
+
+.task-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #F5F7FA;
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+.task-label {
+  font-size: 14px;
   color: #888888;
 }
 
-.text-primary {
-  color: #FFD13B;
+.task-name {
+  font-size: 14px;
+  color: #333333;
+  font-weight: 500;
 }
 
-.border-accent {
+/* 白噪音区域 */
+.white-noise-section {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #F0F0F0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+}
+
+.noise-icon {
+  width: 36px;
+  height: 36px;
+  background-color: #E8F5E8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-icon {
+  font-size: 18px;
+  color: #00C48C;
+}
+
+.noise-info {
+  flex: 1;
+}
+
+.noise-label {
+  font-size: 15px;
+  color: #333333;
+  font-weight: 500;
+}
+
+.noise-arrow {
+  font-size: 20px;
+  color: #CCCCCC;
+}
+
+/* 白噪音激活状态 */
+.white-noise-section.active {
   border-color: #00C48C;
+  background-color: #F0FFF4;
 }
 
-.shadow-soft {
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+.noise-icon.active {
+  background-color: #00C48C;
 }
 
-.shadow-float {
-  box-shadow: 0 8px 30px rgba(0,196,140,0.3);
+.music-icon.active {
+  color: #FFFFFF;
+}
+
+.noise-label.active {
+  color: #00C48C;
+  font-weight: 600;
+}
+
+.noise-arrow.active {
+  color: #00C48C;
+}
+
+/* 按钮区域 */
+.action-section {
+  width: 100%;
+  margin-top: auto;
+}
+
+.start-btn {
+  width: 100%;
+  height: 52px;
+  background-color: #00C48C;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 196, 140, 0.3);
+}
+
+.start-btn-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: #FFFFFF;
 }
 </style>

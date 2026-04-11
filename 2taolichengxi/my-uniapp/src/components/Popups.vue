@@ -48,7 +48,7 @@ function confirmRetroactive() {
 <template>
   <!-- 白噪音选择弹窗 -->
   <view id="modal-whitenoise" class="absolute top-0 left-0 w-full h-full z-50 flex flex-col justify-end transition-opacity duration-300" style="background-color: rgba(0,0,0,0.4); backdrop-filter: blur(2px);" v-if="false">
-    <view class="bg-white w-full p-6 pb-12 transform transition-transform duration-300" style="border-top-left-radius: 2rem; border-top-right-radius: 2rem;" id="whitenoise-content">
+    <view class="bg-white w-full p-6 pb-12 transform transition-transform duration-300" style="border-top-left-radius: 2rem; border-top-right-radius: 2rem; transform: translateY(0);" id="whitenoise-content">
       <view class="flex justify-between items-center mb-6">
         <text class="font-bold text-xl text-textMain">专注白噪音</text>
         <button class="p-2 text-gray-400 bg-gray-50 rounded-full transition" @click="closeWhitenoiseModal">
@@ -181,11 +181,11 @@ function confirmRetroactive() {
 
   <!-- 习惯操作菜单弹窗 -->
   <view id="modal-habit-options" class="absolute top-0 left-0 w-full h-full z-50 flex flex-col justify-end transition-opacity duration-300" style="background-color: rgba(0,0,0,0.4); backdrop-filter: blur(2px);" v-if="false">
-    <view class="bg-white w-full p-6 pb-10 transform transition-transform duration-300" style="border-top-left-radius: 2rem; border-top-right-radius: 2rem;" id="habit-options-content">
+    <view class="bg-white w-full p-6 pb-10 transform transition-transform duration-300" style="border-top-left-radius: 20rpx; border-top-right-radius: 20rpx; transform: translateY(0);" id="habit-options-content">
       <view class="flex justify-between items-center mb-6">
         <view class="flex items-center gap-3">
-          <view class="w-12 h-12 text-accent rounded-full flex items-center justify-center text-2xl shadow-inner border border-white" style="background-color: rgba(229,249,244,0.5);" id="opt-habit-emoji">🍑</view>
-          <text class="font-black text-xl text-textMain tracking-wide" id="opt-habit-name">语文素养</text>
+          <view class="w-12 h-12 text-accent rounded-full flex items-center justify-center text-2xl shadow-inner border border-white" style="background-color: rgba(229,249,244,0.5);" id="opt-habit-emoji">�</view>
+          <text class="font-black text-xl text-textMain tracking-wide" id="opt-habit-name">英语听力</text>
         </view>
         <button class="p-2 text-gray-400 bg-gray-50 rounded-full transition" @click="closeHabitOptionsModal">
           <view class="w-5 h-5 flex items-center justify-center">
@@ -198,7 +198,7 @@ function confirmRetroactive() {
       </view>
       
       <view class="flex flex-col gap-3">
-        <button class="flex items-center gap-3 p-4 rounded-2xl bg-accent text-white transition-all shadow-sm" @click="viewHabitDetail">
+        <button class="flex items-center gap-3 p-4 rounded-xl bg-accent text-white transition-all shadow-sm" @click="viewHabitDetail">
           <view class="w-5 h-5 flex items-center justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -210,7 +210,7 @@ function confirmRetroactive() {
           </view>
           <text class="font-bold">习惯详情</text>
         </button>
-        <button class="flex items-center gap-3 p-4 rounded-2xl bg-white border border-gray-100 text-textMain transition-all" @click="editHabit">
+        <button class="flex items-center gap-3 p-4 rounded-xl bg-white border border-gray-100 text-textMain transition-all" @click="editHabit">
           <view class="w-5 h-5 text-accent flex items-center justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -219,7 +219,7 @@ function confirmRetroactive() {
           </view>
           <text class="font-bold">编辑习惯</text>
         </button>
-        <button class="flex items-center gap-3 p-4 rounded-2xl bg-red-50 border border-red-100 text-red-500 transition-all" @click="deleteHabit">
+        <button class="flex items-center gap-3 p-4 rounded-xl bg-red-50 border border-red-100 text-red-500 transition-all" @click="deleteHabit">
           <view class="w-5 h-5 flex items-center justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 6h18"/>
@@ -237,7 +237,7 @@ function confirmRetroactive() {
 
   <!-- 补卡操作弹窗 -->
   <view id="modal-retroactive" class="absolute top-0 left-0 w-full h-full z-50 flex flex-col justify-end transition-opacity duration-300" style="background-color: rgba(0,0,0,0.4); backdrop-filter: blur(2px);" v-if="false">
-    <view class="bg-white w-full p-6 pb-10 transform transition-transform duration-300" style="border-top-left-radius: 2rem; border-top-right-radius: 2rem;" id="retroactive-content">
+    <view class="bg-white w-full p-6 pb-10 transform transition-transform duration-300" style="border-top-left-radius: 2rem; border-top-right-radius: 2rem; transform: translateY(0);" id="retroactive-content">
       <view class="flex justify-between items-center mb-6">
         <view class="flex items-center gap-3">
           <view class="w-10 h-10 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center text-xl shadow-inner border border-white font-bold">补</view>
